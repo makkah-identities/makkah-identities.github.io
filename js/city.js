@@ -19,7 +19,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,LITE?1.25:1.75));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();
+const scene=new THREE.Scene();window.__gl3d=!!renderer.getContext();
 const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 const FOGC=new THREE.Color('#ecdcc0');scene.fog=new THREE.Fog(FOGC,120,520);
 const cam=new THREE.PerspectiveCamera(MOB?54:40,1,.5,4000);
@@ -612,17 +612,9 @@ LIST.forEach((x,i)=>{const sx=sOf(i),z=zOf(i);const g=new THREE.Group();g.positi
 buildPalms();
 /* تجهيز مسبق: تجميع الشيدرات ورفع الخامات للحيّ قبل أن يُعرض، حتى لا يتجمّد الرسم أول ما يظهر (مهم للجوال) */
 const texOf=root=>{const T=new Set();root.traverse(o=>{const ms=o.material?[].concat(o.material):[];for(const m of ms)for(const k in m){const v=m[k];if(v&&v.isTexture)T.add(v)}});return T};
-const warm=(d,done)=>{const parts=[];d.g.traverse(o=>{if(o.material)parts.push(o)});const tx=[...texOf(d.g)];let i=0,j=0;
- const step=()=>{const t0=performance.now();
-  while(i<parts.length&&performance.now()-t0<10){const a=i,b=Math.min(parts.length,i+4);i=b;try{renderer.compile({traverse:cb=>{for(let q=a;q<b;q++)cb(parts[q])},traverseVisible(){}},cam,scene)}catch(e){}}
-  while(i>=parts.length&&j<tx.length&&performance.now()-t0<10){const t=tx[j++];try{if(t.isCanvasTexture||(t.image&&(t.image.complete||t.image.width)))renderer.initTexture(t)}catch(e){}}
-  if(i<parts.length||j<tx.length)setTimeout(step,0);else{const fin=()=>{d.warm=true;done&&done()};try{renderer.compileAsync({traverse:cb=>parts.forEach(cb),traverseVisible(){}},cam,scene).then(fin,fin)}catch(e){fin()}}};step()};
-const ensure=(i,done)=>{const d=DISTRICTS[i];if(d&&!d.built){d.built=true;d.build();warm(d,done)}else done&&done()};
-for(const i of [0,1]){const d=DISTRICTS[i];if(d){d.built=true;d.build();d.warm=true}}try{renderer.compile(scene,cam);texOf(scene).forEach(t=>{if(t.isCanvasTexture)renderer.initTexture(t)})}catch(e){}
-/* بناء بقية الأحياء مباشرة بعد أول إطار، حيّاً حيّاً مع ترك المتصفح يتنفّس بينها */
-let lastSc=0;addEventListener('scroll',()=>{lastSc=performance.now()},{passive:true});addEventListener('touchmove',()=>{lastSc=performance.now()},{passive:true});
-const nextBuild=()=>{const j=DISTRICTS.findIndex(d=>!d.built);if(j<0)return;if(performance.now()-lastSc<350)return setTimeout(nextBuild,150);ensure(j,()=>setTimeout(nextBuild,30))};
-requestAnimationFrame(()=>setTimeout(nextBuild,60));
+const ensure=i=>{const d=DISTRICTS[i];if(d&&!d.built){d.built=true;d.build();d.warm=true}};
+/* كل الأحياء تُبنى قبل أول إطار حتى لا يحصل أي تجميع للرسم أثناء أول لمسة (الجوال) */
+DISTRICTS.forEach(d=>ensure(d.i));
 
 /* ================= مسار الكاميرا ================= */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -636,6 +628,12 @@ DISTRICTS.forEach(d=>{const k=MOB?{p:V(-d.sx*2,22,d.z+44),l:V(d.sx*DX,6,d.z),off
 }
 buildKeys();
 m3.style.height=(KEYS.length*80+40)+'vh';
+/* إطار تسخين غير مرئي (بكسل واحد): يجمّع الشيدرات ويرفع الخامات والأشكال وظلالها مرة وحدة قبل العرض */
+try{const K=KEYS[KEYS.length-1];cam.position.copy(K.p);cam.lookAt(K.l);cam.aspect=Math.max(.3,innerWidth/Math.max(1,innerHeight));cam.updateProjectionMatrix();
+ renderer.setSize(Math.max(2,innerWidth),Math.max(2,innerHeight),false);
+ Object.assign(sun.shadow.camera,{left:-320,right:320,top:320,bottom:-320});sun.shadow.camera.updateProjectionMatrix();sun.position.set(-80,115,-300);sun.target.position.set(0,0,-270);
+ renderer.compile(scene,cam);texOf(scene).forEach(t=>{try{if(t.isCanvasTexture)renderer.initTexture(t)}catch(e){}});
+ const fogF=scene.fog.far;scene.fog.far=5000;renderer.setScissorTest(true);renderer.setScissor(0,0,1,1);renderer.setViewport(0,0,1,1);renderer.render(scene,cam);renderer.setScissorTest(false);scene.fog.far=fogF}catch(e){}
 
 /* ================= الواجهة ================= */
 const panel=$('#panel'),ovA=$('#ovA'),ovB=$('#ovB'),ovH=$('#ovH'),rail=$('#rail'),tags=$('#tags');
@@ -684,8 +682,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)
  const nA=A.night||0,nB=B.night||0;const nt=nA+(nB-nA)*sm(t,.2,.9);applyNight(nt);scene.fog.near=120+e*560;scene.fog.far=520+e*1500;
  const sc=40+e*260;Object.assign(sun.shadow.camera,{left:-sc,right:sc,top:sc,bottom:-sc});sun.shadow.camera.updateProjectionMatrix();
  sun.position.set(Lk.x-80,115,Lk.z-30);sun.target.position.set(Lk.x,0,Lk.z);
- {let bj=-1,bd=1e9;for(const d of DISTRICTS){if(d.built)continue;const dd=Math.abs(d.z-cam.position.z);if(dd<bd){bd=dd;bj=d.i}}if(bj>=0&&(bd<110||e>.5))ensure(bj)}
- DISTRICTS.forEach(d=>{const dz=d.z-cam.position.z;const v=(d.warm||Math.abs(dz)<110)&&(e>.02||(dz<60&&dz>-(scene.fog.far+20)));d.g.visible=v;if(d.palms)d.palms.forEach(m=>m.visible=v)});
+ {let bj=-1,bd=1e9;for(const d of DISTRICTS){if(d.built)continue;const dd=Math.abs(d.z-cam.position.z);if(dd<bd){bd=dd;bj=d.i}}if(bj>=0)ensure(bj)}
+ DISTRICTS.forEach(d=>{const dz=d.z-cam.position.z;const v=(e>.02||(dz<60&&dz>-(scene.fog.far+20)));d.g.visible=v;if(d.palms)d.palms.forEach(m=>m.visible=v)});
  ANIM.forEach(a=>a(T,dt));
  if(pmQ){hover=pick(pmQ);pmQ=null;cv.style.cursor=hover>=0?'pointer':''}
  DISTRICTS.forEach(d=>{const s=(DIM[d.i]?.8:1)*(d.i===hover?1.03:1);d.g.scale.lerp(tmp.set(s,s,s),.2)});
