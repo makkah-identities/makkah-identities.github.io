@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الهوية – مرافد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: رسمي ودافئ، دليل هوية مطبوع صار صفحة يتصفحها الفريق والجهات
+   IDEA: كتيّب الهوية نفسه — كل قسم برقمه في المربع الملون، بنفس قالب أدلة الفعاليات
+   PICTURE: الشعار في مربع أبيض فوق شريط باترن مرافد، والتطبيقات الحقيقية
+   COLOUR and TYPE: العنابي/البني/الأخضر من الهوية مع درجاتها؛ Readex Pro لواجهة الصفحة فقط
+   LAYOUT: غلاف ملون، تنقل أفقي، أقسام كاملة العرض متناوبة الأرضية */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d11);--alt:light-dark(#fbf4f1,#241318);--ink:light-dark(#3a1a20,#f6ece8);--mute:light-dark(#86706f,#b9a7a6);--line:light-dark(#ece0dc,#3a252b);--lg:#EFB59E;--dg:#63142A;--lb:#90D1C1;--db:#027C64;--ye:#D2693A;--br:#983620}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}button{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.4;margin:0 0 6px;font-weight:500;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;font-size:17px;max-width:70ch}
+.num{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 8px;background:var(--lg);color:var(--dg);font-weight:600;font-size:22px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--dg);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--db);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.dlbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--dg);color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--dg);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.5;margin:0 0 14px;font-weight:500;text-wrap:balance}
+.hero h1 span{color:var(--lg)}
+.hero .logo{background:#fff;border-radius:22px;padding:clamp(18px,3vw,36px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.hero .logo img{width:100%}
+.meta{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);margin-inline:calc(-1*max(5vw,16px))}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.strip{grid-template-columns:repeat(6,minmax(0,1fr))}.strip img:nth-child(n+7){display:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>دليل الهوية الإرشادي<br><span>مرافد</span></h1>
+      <div class="meta"><span>ملتقى الإعاشة والإمداد</span></div>
+    </div>
+    <div class="logo"><img src="img/logo_main.svg" alt="شعار مرافد — ملتقى الإعاشة والإمداد"></div>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <img src="img/t1.jpg" alt=""><img src="img/t4.jpg" alt=""><img src="img/t2.jpg" alt=""><img src="img/t5.jpg" alt=""><img src="img/t3.jpg" alt=""><img src="img/t6.jpg" alt=""><img src="img/t2.jpg" alt=""><img src="img/t4.jpg" alt=""><img src="img/t1.jpg" alt=""><img src="img/t5.jpg" alt=""><img src="img/t3.jpg" alt=""><img src="img/t6.jpg" alt="">
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.toc a.on{background:var(--dg);color:#fff}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc" aria-label="أقسام دليل الهوية البصرية"><div class="scroll">
+  <a href="#logo">الشعار</a><a href="#colors">الألوان</a><a href="#logocolors">ألوان الشعار</a><a href="#type">الخطوط</a><a href="#elements">العناصر</a><a href="#patterns">الباترن</a><a href="#apps">التطبيقات</a><a href="#files">ملفات الشعار</a>
+</div></nav>
+
+<style>
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cs p{margin:0 0 14px;font-size:17px;max-width:46ch}
+.cs .card{background:#fff;border-radius:14px;padding:clamp(16px,3vw,32px);border:1px solid var(--line)}
+.cs .card img{width:100%;max-width:520px;margin-inline:auto}
+@media(max-width:760px){.cs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="logo"><div class="wrap">
+  <div class="num">1</div>
+  <h2>الشعار</h2>
+  <p class="sub">فلسفة الشعار</p>
+  <div class="cs">
+    <div>
+      <p>استُلهم التكوين من سيور النقل المستخدمة في عمليات الإمداد وتوزيع المواد الغذائية، حيث تتفاوت أطوال الخطوط لتشكّل معًا هيئة خيمة الحج، ليعكس الشعار طبيعة الحدث في تكوين بصري واحد</p>
+      <a class="dlbtn" href="https://drive.google.com/drive/folders/1o9aD5fufhrkWY33-M0EBnOaV7Hfn-5mq?usp=sharing" target="_blank" rel="noopener">↓ لتحميل الشعار</a>
+    </div>
+    <div class="card"><img src="img/logo_main.svg" alt="شعار مرافد"></div>
+  </div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pair{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.sw{display:block;width:100%;border:0;cursor:pointer;text-align:start;padding:14px 16px;min-height:104px;position:relative}
+.sw b{display:block;font-size:19px;font-weight:600;letter-spacing:.02em;direction:ltr;text-align:right;margin-top:14px}
+.sw small{display:block;font-size:13px;opacity:.85;direction:ltr;text-align:right}
+.pair .lg{padding:0;border-top:1px solid var(--line)}
+.pair .lg img{width:100%}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--dg);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band" id="colors" style="background:var(--alt)"><div class="wrap">
+  <div class="num">2</div>
+  <h2>الألوان</h2>
+  <p class="sub">استُلهمت ألوان الهوية من ثلاثة مصادر غذائية رئيسية في إعاشة الحجاج: الخضروات والفواكه، والحبوب والبقوليات، واللحوم والبروتينات، ويجمع هذا التنوع اللوني بين الوفرة الغذائية وتعدد مصادر الإمداد.</p>
+  <div class="cols" id="cols"></div>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.lv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lv.three{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.lv figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.lv img{width:100%}
+@media(max-width:600px){.lv,.lv.three{grid-template-columns:1fr}}
+</style>
+<section class="band" id="logocolors"><div class="wrap">
+  <div class="num">3</div>
+  <h2>ألوان الشعار</h2>
+  <div class="lv">
+    <figure><img src="img/logo_black.svg" alt="الشعار الأبيض على الأسود"></figure>
+    <figure><img src="img/logo_outline.svg" alt="الشعار الأسود"></figure>
+  </div>
+  <div class="lv three">
+    <figure><img src="img/logo_green.svg" alt="الشعار على الأخضر"></figure>
+    <figure><img src="img/logo_brown.svg" alt="الشعار على البني"></figure>
+    <figure><img src="img/logo_maroon.svg" alt="الشعار على العنابي"></figure>
+  </div>
+</div></section>
+
+<style>
+.fonts{display:grid;gap:10px;max-width:760px}
+.fonts .row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fonts .row span{color:var(--mute)}
+.fonts .row b{font-weight:400;font-size:20px}
+.fonts .row b.en{direction:ltr;text-align:right}
+.sample{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--dg);color:#fff;padding:14px 20px;border-radius:12px;font-size:19px}
+@media(max-width:600px){.fonts .row{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="type" style="background:var(--alt)"><div class="wrap">
+  <div class="num">4</div>
+  <h2>الخطوط</h2>
+  <div class="fonts">
+    <div class="row"><span>الخط العربي</span><b class="en">Brando Arabic</b></div>
+    <div class="row"><span>الخط الإنجليزي</span><b class="en">Helvetica Neue World</b></div>
+    <div class="sample"><span>ملتقى الإعاشة والإمداد</span><span class="ltr">Catering and Supply Forum</span></div>
+  </div>
+</div></section>
+
+<style>
+.els{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.els figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.els .im{background:#fff;aspect-ratio:1;display:grid;place-items:center;padding:24%}
+.els .im img{width:100%;max-height:100%;object-fit:contain}
+.els figcaption{padding:10px 14px;font-size:15px;text-align:center}
+@media(max-width:700px){.els{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="elements"><div class="wrap">
+  <div class="num">5</div>
+  <h2>العناصر</h2>
+  <div class="els">
+    <figure><div class="im"><img src="img/el_unit.svg" alt="وحدة نسيج سلال الغذاء"></div><figcaption>وحدة نسيج سلال الغذاء</figcaption></figure>
+    <figure><div class="im"><img src="img/el_mina.svg" alt="منى"></div><figcaption>منى</figcaption></figure>
+    <figure><div class="im"><img src="img/el_wheat.svg" alt="سنبلة"></div><figcaption>سنبلة</figcaption></figure>
+    <figure><div class="im"><img src="img/el_belts.svg" alt="سيور النقل"></div><figcaption>سيور النقل</figcaption></figure>
+    <figure><div class="im"><img src="img/el_pot.svg" alt="طنجرة"></div><figcaption>طنجرة</figcaption></figure>
+  </div>
+  <a class="dlbtn" href="https://drive.google.com/drive/folders/1f20JdJ4Mg7esHisE3jKhuUAzPBDqbUAr?usp=sharing" target="_blank" rel="noopener">↓ لتحميل العناصر</a>
+</div></section>
+
+<style>
+.pats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.pat{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;padding:18px;display:grid;place-items:center}
+.pat img{width:100%}
+.patfull{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;padding:clamp(14px,3vw,32px);margin-bottom:20px}
+.patfull img{width:100%}
+.ph{font-size:18px;font-weight:500;margin:22px 0 10px}
+@media(max-width:600px){.pats{grid-template-columns:1fr}}
+</style>
+<section class="band" id="patterns" style="background:var(--alt)"><div class="wrap">
+  <div class="num">6</div>
+  <h2>الباترن</h2>
+  <div class="pats">
+    <div class="pat"><img src="img/pat3.svg" alt="باترن وحدة نسيج سلال الغذاء"></div>
+    <div class="pat"><img src="img/pat2.svg" alt="باترن منى"></div>
+    <div class="pat"><img src="img/pat1.svg" alt="باترن السنبلة"></div>
+  </div>
+  <div class="ph">الباترن (٢)</div>
+  <div class="patfull"><img src="img/pat_full.svg" alt="الباترن (٢)"></div>
+  <a class="dlbtn" href="https://drive.google.com/drive/folders/13-R0MvuINWu8iSO-nqmTomHAkAq_DEA0?usp=sharing" target="_blank" rel="noopener">↓ لتحميل الباترن</a>
+</div></section>
+
+<style>
+.apptabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin}
+.apptabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.apptabs button[aria-pressed=true]{background:var(--dg);border-color:var(--dg);color:#fff}
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.app .view{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f6efec;aspect-ratio:16/10;position:relative}
+.app .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.app h3{font-size:24px;margin:0 0 12px;font-weight:500}
+.counter{font-size:14px;color:var(--mute);margin-bottom:6px}
+.nav2{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.nav2 button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+@media(max-width:760px){.app{grid-template-columns:1fr}}
+</style>
+<section class="band" id="apps"><div class="wrap">
+  <div class="num">7</div>
+  <h2>التطبيقات</h2>
+  <div class="apptabs" id="appTabs" role="group" aria-label="التطبيقات"></div>
+  <div class="app">
+    <div class="view"><img id="appImg" alt=""></div>
+    <div>
+      <div class="counter" id="appN"></div>
+      <h3 id="appT"></h3>
+      <div class="seg" id="viewSeg"></div>
+      <div class="nav2"><button id="prev">السابق →</button><button id="next">← التالي</button></div>
+      <div style="margin-top:18px"><a class="dlbtn" href="https://drive.google.com/drive/folders/1o9aD5fufhrkWY33-M0EBnOaV7Hfn-5mq?usp=sharing" target="_blank" rel="noopener">↓ لتحميل التطبيقات</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.files a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.files .im{aspect-ratio:16/10;display:grid;place-items:center;background:#fff;padding:10px}
+.files .im img{max-height:100%;object-fit:contain}
+.files span{display:block;padding:10px 14px;font-size:14px;border-top:1px solid var(--line)}
+.co{margin-top:40px;display:flex;justify-content:center;border-radius:16px;overflow:hidden}
+.co img{max-width:640px;width:100%;border-radius:16px}
+.idfile{margin-top:28px;display:flex;justify-content:center}
+@media(max-width:900px){.files{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="files" style="background:var(--alt)"><div class="wrap">
+  <h2>ملفات الشعار</h2>
+  <div class="files">
+    <a href="img/logo_main.svg" target="_blank" rel="noopener"><div class="im"><img src="img/logo_main.svg" alt="الشعار"></div><span>الشعار</span></a>
+    <a href="img/logo_outline.svg" target="_blank" rel="noopener"><div class="im"><img src="img/logo_outline.svg" alt="أحادي أسود"></div><span>أحادي — أسود</span></a>
+    <a href="img/logo_black.svg" target="_blank" rel="noopener"><div class="im"><img src="img/logo_black.svg" alt="أحادي أبيض"></div><span>أحادي — أبيض</span></a>
+    <a href="img/logo_green.svg" target="_blank" rel="noopener"><div class="im"><img src="img/logo_green.svg" alt="على الأخضر"></div><span>على الأخضر</span></a>
+    <a href="img/logo_brown.svg" target="_blank" rel="noopener"><div class="im"><img src="img/logo_brown.svg" alt="على البني"></div><span>على البني</span></a>
+    <a href="img/logo_maroon.svg" target="_blank" rel="noopener"><div class="im"><img src="img/logo_maroon.svg" alt="على العنابي"></div><span>على العنابي</span></a>
+  </div>
+  <div class="co"><img src="img/cobrand.png" alt="شعارا أمانة العاصمة المقدسة ومرافد"></div>
+  <div class="idfile"><a class="dlbtn" href="https://drive.google.com/file/d/10k6xK97H7Wlb24j6XU2MLFfbsAi7yXs1/view?usp=sharing" target="_blank" rel="noopener">↓ لتحميل ملف الهوية</a></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const cols=[
+ [["#90D1C1","144, 209, 193","#027C64"],["#1F997D","31, 153, 125","#fff"],["#027C64","2, 124, 100","#fff"],"logo_green"],
+ [["#EFB59E","239, 181, 158","#983620"],["#D2693A","210, 105, 58","#fff"],["#983620","152, 54, 32","#fff"],"logo_brown"],
+ [["#E5A1B5","229, 161, 181","#63142A"],["#B23D5B","178, 61, 91","#fff"],["#63142A","99, 20, 42","#fff"],"logo_maroon"]];
+const sw=c=>`<button class="sw" data-c="${c[0]}" style="background:${c[0]};color:${c[2]}"><b>${c[0]}</b><small>RGB ${c[1]}</small></button>`;
+$('#cols').innerHTML=cols.map(c=>`<div class="pair">${sw(c[0])}${sw(c[1])}${sw(c[2])}<div class="lg"><img src="img/${c[3]}.svg" alt="الشعار"></div></div>`).join('');
+const toast=$('#toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+$('#cols').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;const v=b.dataset.c;
+ try{navigator.clipboard.writeText(v).then(()=>say('تم نسخ '+v),()=>say(v))}catch(err){say(v)}};
+
+const apps=[["البنرات","banners"],["أكياس","bags"],["بطائق تعريفية","badges"],["قرطاسية","stationery"],["لوحة مدخل الزوار","signs"]];
+const AT=$('#appTabs'),VS=$('#viewSeg'),AI=$('#appImg');let cur=0;
+AT.innerHTML=apps.map((a,i)=>`<button aria-pressed="${i==0}" data-i="${i}">${a[0]}</button>`).join('');
+function setImg(src,t){AI.style.opacity=0;const im=new Image();im.onload=im.onerror=()=>{AI.src=im.src;AI.alt=t;AI.style.opacity=1};im.src=src}
+function showApp(i,user=true){cur=i;const a=apps[i];
+ $('#appT').textContent=a[0];$('#appN').textContent=`${i+1} من ${apps.length}`;
+ VS.innerHTML=`<button aria-pressed="true" data-s="img/${a[1]}_flat.png">التصميم</button><button aria-pressed="false" data-s="img/m_${a[1]}.jpg">المحاكاة</button>`;
+ setImg(`img/${a[1]}_flat.png`,a[0]+' — التصميم');
+ AT.querySelectorAll('button').forEach(x=>{const on=x.dataset.i==i;x.setAttribute('aria-pressed',on);if(on&&user)x.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
+AT.onclick=e=>{const b=e.target.closest('button');if(b)showApp(+b.dataset.i)};
+VS.onclick=e=>{const b=e.target.closest('button');if(!b)return;VS.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setImg(b.dataset.s,apps[cur][0]+' — '+b.textContent)};
+$('#prev').onclick=()=>showApp((cur-1+apps.length)%apps.length);
+$('#next').onclick=()=>showApp((cur+1)%apps.length);
+showApp(0,false);
+
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

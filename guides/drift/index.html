@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الهوية – درفت DRIFT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: رسمي وحيوي، دليل هوية مطبوع صار صفحة يتصفحها الفريق والجهات
+   IDEA: الكتيّب نفسه — كل قسم برقمه، بنفس قالب الهويات السابقة
+   PICTURE: الشعار في مربع أبيض فوق شريط الباترن، والتطبيقات الحقيقية
+   COLOUR and TYPE: كحلي/نعناعي/بنفسجي/ليموني/فحمي الهوية؛ Readex Pro لواجهة الصفحة
+   LAYOUT: غلاف ملون، تنقل أفقي، أقسام كاملة العرض متناوبة الأرضية */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121318);--alt:light-dark(#f4f6f6,#1b1d24);--ink:light-dark(#2b2a28,#ecebe8);--mute:light-dark(#6c6a66,#b1afaa);--line:light-dark(#e3e5e5,#30323b);--nv:#28387D;--mn:#9BD6CF;--pu:#BF85BA;--li:#E2E98F;--bk:#2B2A28}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}button{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.4;margin:0 0 6px;font-weight:500;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;font-size:17px;max-width:70ch}
+.num{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 8px;background:var(--mn);color:var(--nv);font-weight:600;font-size:22px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--nv);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--nv);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.5;margin:0 0 14px;font-weight:500;text-wrap:balance}
+.hero h1 span{color:var(--mn)}
+.hero .logo{background:#fff;border-radius:22px;padding:clamp(24px,4vw,48px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.hero .logo img{width:100%;max-width:420px;margin-inline:auto}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);margin-inline:calc(-1*max(5vw,16px))}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.strip img:nth-child(n+6){display:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div><h1>هوية <span>درفت</span></h1></div>
+    <div class="logo"><img src="img/logo.svg" alt="شعار درفت DRIFT"></div>
+  </div>
+  <div class="strip" aria-hidden="true" id="strip"></div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.toc a.on{background:var(--nv);color:#fff}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc" aria-label="أقسام الدليل"><div class="scroll">
+  <a href="#logo">الشعار</a><a href="#colors">الألوان</a><a href="#type">الخطوط</a><a href="#patterns">الباترن</a><a href="#apps">التطبيقات</a><a href="#files">ملفات الشعار</a>
+</div></nav>
+
+<style>
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ph h3{font-size:22px;font-weight:500;margin:0 0 10px}
+.ph p{margin:0;font-size:17px;line-height:1.9;max-width:48ch}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(28px,5vw,64px);display:grid;place-items:center;min-height:260px}
+.stage img{width:100%;max-width:460px}
+@media(max-width:760px){.ph{grid-template-columns:1fr}.ph .stage{order:-1}}
+</style>
+<section class="band" id="logo"><div class="wrap">
+  <div class="num">1</div>
+  <h2>الشعار</h2>
+  <div class="ph">
+    <div><h3>فلسفة الشعار</h3><p>يعتمد الشعار على دمج حرف (D) الإنجليزي مع حرف الدال (د) العربي، حيث يشكّل الفراغ داخل الحرف مسارًا مستوحى من حلبات سباق السيارات، ليعكس طبيعة النشاط ويربط بين الحروف وفكرة الدرفت.</p></div>
+    <div class="stage"><img src="img/logo.svg" alt="شعار درفت DRIFT"></div>
+  </div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pair{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.sw{display:block;width:100%;border:0;cursor:pointer;text-align:start;padding:12px 16px;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw.s2{min-height:64px}
+.sw b{display:block;font-size:17px;font-weight:600;letter-spacing:.02em;direction:ltr;text-align:right}
+.sw small{display:block;font-size:12.5px;opacity:.85;direction:ltr;text-align:right}
+.pair p{margin:0;padding:12px 16px;font-size:15px;border-top:1px solid var(--line);line-height:1.7}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--nv);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="colors" style="background:var(--alt)"><div class="wrap">
+  <div class="num">2</div>
+  <h2>الألوان</h2>
+  <div class="cols" id="cols"></div>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.fonts{display:grid;gap:10px;max-width:760px}
+.fonts .row{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fonts .row span{color:var(--mute)}
+.fonts .row b{font-weight:400;font-size:20px;direction:ltr;text-align:right}
+@media(max-width:600px){.fonts .row{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="type"><div class="wrap">
+  <div class="num">3</div>
+  <h2>الخطوط</h2>
+  <div class="fonts">
+    <div class="row"><span>الخط العربي والإنجليزي</span><b>Helvetica Neue World</b></div>
+  </div>
+</div></section>
+
+<style>
+.pats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pats figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.pats img{width:100%;aspect-ratio:1;object-fit:cover}
+.pats figcaption{padding:10px 12px;font-size:15px;font-weight:500}
+@media(max-width:760px){.pats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="patterns" style="background:var(--alt)"><div class="wrap">
+  <div class="num">4</div>
+  <h2>الباترن</h2>
+  <div class="pats" id="pats"></div>
+</div></section>
+<style>
+.apptabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin}
+.apptabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.apptabs button[aria-pressed=true]{background:var(--nv);border-color:var(--nv);color:#fff}
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.app .view{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f1f3f4;aspect-ratio:16/10;display:grid;place-items:center}
+.app .view img{width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.app h3{font-size:24px;margin:0 0 12px;font-weight:500}
+.counter{font-size:14px;color:var(--mute);margin-bottom:6px}
+.nav2{display:flex;gap:8px;margin-top:16px}
+.nav2 button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+@media(max-width:760px){.app{grid-template-columns:1fr}}
+</style>
+<section class="band" id="apps"><div class="wrap">
+  <div class="num">5</div>
+  <h2>التطبيقات</h2>
+  <div class="apptabs" id="appTabs" role="group" aria-label="التطبيقات"></div>
+  <div class="app">
+    <div class="view"><img id="appImg" alt=""></div>
+    <div>
+      <div class="counter" id="appN"></div>
+      <h3 id="appT"></h3>
+      <div class="seg" id="viewSeg"></div>
+      <div class="nav2"><button id="prev">السابق →</button><button id="next">← التالي</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.files a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.files .im{padding:28px;aspect-ratio:16/9;display:grid;place-items:center}
+.files .im img{max-height:100%}
+.co{margin-top:40px;display:flex;justify-content:center;background:#fff;border-radius:16px;padding:clamp(16px,3vw,28px)}
+.co img{max-width:680px;width:100%}
+@media(max-width:900px){.files{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="files" style="background:var(--alt)"><div class="wrap">
+  <h2>ملفات الشعار</h2>
+  <div class="files" id="files5"></div>
+  <div class="co"><img src="img/cobrand.png" alt="شعارات أمانة العاصمة المقدسة وشتاء مكة ودرفت"></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const pats=[["p1","دركسون | كفرات"],["p2","محرك السيارة"],["p3","مسار مستلهم من الشعار"],["p4","منحنيات السباق"],["p5","علم الفوز"],["p6","لوحة السرعة"],["p7","كأس الفوز"],["p8","المنافسين"],["p9","تسارع الحركة"],["p10","دوائر التفحيط"]];
+$('#pats').innerHTML=pats.map(p=>`<figure><img src="img/${p[0]}.jpg" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption></figure>`).join('');
+$('#strip').innerHTML=pats.map(p=>`<img src="img/${p[0]}.jpg" alt="">`).join('');
+
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(', ');
+const cols=[["#2B2A28","#fff","#635E57","#fff","يرمز إلى الثبات والتوازن"],["#28387D","#fff","#2D4EA0","#fff","يعكس الثقة والقوة"],["#E2E98F","#2B2A28","#CFE072","#2B2A28","يرمز إلى الطاقة والانطلاق"],["#BF85BA","#fff","#AD70AF","#fff","يعبّر عن الجرأة والتميز"],["#9BD6CF","#2B2A28","#79CBBD","#2B2A28","يعكس الانتعاش والحيوية"]];
+const sw=(c,t,k)=>`<button class="sw ${k}" data-c="${c}" style="background:${c};color:${t}"><b>${c}</b><small>RGB ${hx(c)}</small></button>`;
+$('#cols').innerHTML=cols.map(c=>`<div class="pair">${sw(c[0],c[1],'')}${sw(c[2],c[3],'s2')}<p>${c[4]}</p></div>`).join('');
+const toast=$('#toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+$('#cols').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;const v=b.dataset.c;
+ try{navigator.clipboard.writeText(v).then(()=>say('تم نسخ '+v),()=>say(v))}catch(err){say(v)}};
+
+const D='التصميم',M='المحاكاة';
+const apps=[["المدخل",[[D,"a07"],[M,"a08"]]],["المدخل ٢",[[D,"a09"],[M,"a10"]]],["البنرات",[[D,"a11"],[M,"a12"]]],["بطاقات تعريفية",[[D,"a13"],[M,"a14"]]],["منصة التتويج",[[D,"a15"],[M,"a16"]]],["أساور الدخول",[[D,"a17"],[M,"a18"]]],["تيشيرت",[[D,"a19"]]],["لوحة مدخل الزوار / مواقف السيارات",[[D,"a20"],[M,"a21"]]],["السور",[[D,"a22"],[M,"a23"]]]];
+const AT=$('#appTabs'),VS=$('#viewSeg'),AI=$('#appImg');let cur=0;
+AT.innerHTML=apps.map((a,i)=>`<button aria-pressed="${i==0}" data-i="${i}">${a[0]}</button>`).join('');
+function setImg(n,t){AI.style.opacity=0;const im=new Image();im.onload=im.onerror=()=>{AI.src=im.src;AI.alt=t;AI.style.opacity=1};im.src=`img/${n}.jpg`}
+function showApp(i,user=true){cur=i;const a=apps[i];
+ $('#appT').textContent=a[0];$('#appN').textContent=`${i+1} من ${apps.length}`;
+ VS.innerHTML=a[1].map((x,j)=>`<button aria-pressed="${j==0}" data-n="${x[1]}">${x[0]}</button>`).join('');
+ setImg(a[1][0][1],a[0]+' — '+a[1][0][0]);
+ AT.querySelectorAll('button').forEach(x=>{const on=x.dataset.i==i;x.setAttribute('aria-pressed',on);if(on&&user)x.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
+AT.onclick=e=>{const b=e.target.closest('button');if(b)showApp(+b.dataset.i)};
+VS.onclick=e=>{const b=e.target.closest('button');if(!b)return;VS.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setImg(b.dataset.n,apps[cur][0]+' — '+b.textContent)};
+$('#prev').onclick=()=>showApp((cur-1+apps.length)%apps.length);
+$('#next').onclick=()=>showApp((cur+1)%apps.length);
+showApp(0,false);
+
+const files=[["logo","#fff"],["logo_white","#28387D"],["logo_white","#2B2A28"]];
+$('#files5').innerHTML=files.map(f=>`<a href="img/${f[0]}.svg" target="_blank" rel="noopener"><div class="im" style="background:${f[1]};border-bottom:1px solid var(--line)"><img src="img/${f[0]}.svg" alt="شعار درفت"></div></a>`).join('');
+
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

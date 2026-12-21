@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الهوية – أمانة العاصمة المقدسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: رسمي، دليل هوية مطبوع صار صفحة يتصفحها الفريق والجهات
+   IDEA: كتيّب الهوية نفسه — كل قسم برقمه في المربع الملون، بنفس قالب أدلة الفعاليات
+   PICTURE: الشعار في مربع أبيض فوق أرضية الأخضر الرئيس، والأمثلة الحقيقية من الدليل
+   COLOUR and TYPE: أخضر/ذهبي الأمانة مع درجاتها؛ Readex Pro لواجهة الصفحة فقط
+   LAYOUT: غلاف ملون، تنقل أفقي، أقسام كاملة العرض متناوبة الأرضية */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a19);--alt:light-dark(#f5f4ef,#172422);--ink:light-dark(#1f2f2d,#eef0ec);--mute:light-dark(#6d7472,#aab3b0);--line:light-dark(#e4e2da,#2b3a38);--lg:#E2C372;--dg:#26423F;--lb:#E1E1E1;--db:#3A5E5A;--ye:#E2C372;--br:#9B7B38}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}button{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.4;margin:0 0 6px;font-weight:500;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;font-size:17px;max-width:70ch}
+.num{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 8px;background:var(--lg);color:var(--dg);font-weight:600;font-size:22px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--dg);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--br);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--dg);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(28px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.5;margin:0 0 14px;font-weight:500;text-wrap:balance}
+.hero h1 span{color:var(--lg)}
+.hero .logo{background:#fff;border-radius:22px;padding:clamp(18px,3vw,36px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.meta{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>دليل الهوية الإرشادي<br><span>أمانة العاصمة المقدسة</span></h1>
+      <div class="meta"><span>الهوية البصرية</span><span>الدليل المختصر</span><span class="ltr">V1 - 2024</span></div>
+    </div>
+    <div class="logo"><img src="img/logo_h.svg" alt="شعار أمانة العاصمة المقدسة"></div>
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.toc a.on{background:var(--dg);color:#fff}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc" aria-label="أقسام دليل الهوية البصرية"><div class="scroll">
+  <a href="#why">لماذا الدليل؟</a><a href="#identity">الهوية البصرية</a><a href="#logo">شعار الأمانة</a><a href="#structure">هيكلة الشعار</a><a href="#versions">نُسخ الشعار</a><a href="#clearspace">حيز الشعار</a><a href="#correct">الاستخدام الصحيح</a><a href="#backgrounds">الخلفيات غير المناسبة</a><a href="#misuse">استخدامات خاطئة</a><a href="#type">الخطوط</a><a href="#textfmt">تنسيق النص</a><a href="#graphic">الجرافيك</a><a href="#colors">الألوان</a><a href="#coloruse">استخدام الألوان</a><a href="#icons">الأيقونات</a><a href="#agencies">شعارات الوكالات</a><a href="#apps">التطبيقات</a><a href="#files">ملفات الهوية</a>
+</div></nav>
+
+<style>
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cs p{margin:0 0 14px;font-size:17px;max-width:50ch}
+.cs .card{background:#fff;border-radius:14px;padding:clamp(16px,3vw,32px);border:1px solid var(--line)}
+.cs .card.flush{padding:0;overflow:hidden}
+.txt h3{font-size:18px;font-weight:600;margin:18px 0 6px;color:var(--br)}
+.txt ul,.txt ol{margin:0 0 14px;padding-inline-start:22px;font-size:17px;max-width:50ch}
+.txt li{margin-bottom:6px}.txt li::marker{color:var(--br)}
+.txt b{font-weight:600}
+.txt .note{color:var(--mute);font-size:15px}
+@media(max-width:760px){.cs{grid-template-columns:1fr}}
+</style>
+
+<section class="band" id="why"><div class="wrap">
+  <div class="num">1</div>
+  <h2>لماذا دليل الهوية البصرية؟</h2>
+  <div class="txt" style="max-width:760px">
+    <p style="font-size:17px">يقدم دليل الهوية البصرية إرشادات مبسطة للالتزام بمعايير الهوية البصرية في تطوير تطبيقات الهوية المؤسسية وفي استخدامنا للملفات الرقمية والمكتبية خلال عملنا</p>
+    <h3>الأهمية والفوائد</h3>
+    <ul>
+      <li>التمثيل اللائق للأمانة ورعاية الانطباع الإيجابي من خلال احترافية الفريق في الحفاظ على هوية بصرية ثابتة.</li>
+      <li>الحفاظ على مستوى احترافي في التواصل من خلال التزام صحة الكتابة كما هو متوقع من أمانتنا الرائدة.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="identity" style="background:var(--alt)"><div class="wrap">
+  <div class="num">2</div>
+  <h2>الهوية البصرية</h2>
+  <div class="cs">
+    <div>
+      <p>تحمل هويتنا البصرية رسالة تقديم الصورة الذهنية اللائقة بأمانة العاصمة المقدسة من خلال الانطباع المنشود الذي تشكله لدى جمهورنا المستهدف</p>
+      <p>وتتناغم تصاميم العناصر البصرية المختلفة لتناسب الشعور بالحرفية والقيادة والخبرة والقرب، سواء في تصميم شعار الأمانة أو انتقاء لغة الألوان والخطوط والأشكال البصرية المساندة</p>
+    </div>
+    <div class="card"><img src="img/logo_h.svg" alt="شعار أمانة العاصمة المقدسة" style="width:100%;max-width:520px;margin-inline:auto"></div>
+  </div>
+</div></section>
+
+<section class="band" id="logo"><div class="wrap">
+  <div class="num">3</div>
+  <h2>شعار الأمانة</h2>
+  <div class="cs">
+    <div class="txt">
+      <ol>
+        <li><b>يعتبر التصميم العرضي الشعار الرئيس ويستخدم لتمثيل الأمانة رسمياً:</b>
+          <ul><li>الأوراق الرسمية.</li><li>الواجهات والخلفيات الرسمية (ما أمكن).</li></ul></li>
+        <li><b>عناصر الشعار</b>
+          <ul><li>يوضح الشكل تسمية مكونات شعار الأمانة.</li></ul></li>
+      </ol>
+    </div>
+    <div class="card"><img src="img/an_logo.png" alt="مكونات شعار الأمانة: الرمز والاسم (تصميم كتابة الشعار)"></div>
+  </div>
+</div></section>
+
+<style>
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center}
+.anat .tabs{display:grid;gap:8px}
+.anat .tabs button{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;cursor:pointer}
+.anat .tabs button b{font-weight:500;font-size:17px}.anat .tabs button small{grid-column:2;color:var(--mute);font-size:14px;line-height:1.7}
+.anat .tabs button i{width:14px;height:14px;border-radius:50%;margin-top:8px;background:var(--line)}
+.anat .tabs button[aria-pressed=true]{border-color:var(--dg);background:var(--alt)}.anat .tabs button[aria-pressed=true] i{background:var(--dg)}
+.stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,40px);display:grid;place-items:center;min-height:280px}
+.stage img{width:100%;max-width:640px;transition:opacity .25s}
+@media(max-width:760px){.anat{grid-template-columns:1fr}.anat .stage{order:-1}}
+</style>
+<section class="band" id="structure" style="background:var(--alt)"><div class="wrap">
+  <div class="num">4</div>
+  <h2>هيكلة الشعار</h2>
+  <p class="sub">يستخدم شعار الأمانة لتمثيلها من خلال موادها البصرية ويأتي الشعار في تصميمين أساسيين</p>
+  <div class="anat" data-swap>
+    <div class="tabs">
+      <button aria-pressed="true" data-src="img/st_1.png"><i></i><b>1. التصميم الأفقي | الشعار الرئيس</b><small>لهذا التصميم أولوية الانتقاء ليمثل الأمانة رسمياً، مالم تكن هناك دواع تصميمية لاستعمال التصميم الرأسي</small></button>
+      <button aria-pressed="false" data-src="img/st_2.png"><i></i><b>2. التصميم الرأسي | الشعار الثانوي</b><small>يعتبر هذا الشعار ممثلاً رسمياً للأمانة أيضاً، ويستعمل في حالة مناسبته أكثر لطبيعة التطبيق والمساحة المتاحة للتصميم</small></button>
+      <button aria-pressed="false" data-src="img/st_3.png"><i></i><b>3. الرمز | التمثيل الأدنى</b><small>لا يسمح بتمثيل الأمانة رسمياً فقط برمز الشعار، وإنما يستعمل على أسطح ثانوية أو صغيرة الحجم، مثل بروش الموظف</small></button>
+    </div>
+    <div class="stage"><img src="img/st_1.png" alt="هيكلة الشعار"></div>
+  </div>
+</div></section>
+
+<section class="band" id="versions"><div class="wrap">
+  <div class="num">5</div>
+  <h2>نُسخ الشعار</h2>
+  <div class="anat" data-swap>
+    <div class="tabs">
+      <button aria-pressed="true" data-src="img/ver_1.png"><i></i><b>1. النسخ الرئيسة</b><small>تمثل الأمانة بألوان الهوية المؤسسية<br><b>الشعار الملون:</b> تصميم الشعار بألوانه الأصلية في نسخة موجبة، توضع على خلفية بيضاء أو فاتحة اللون<br><b>الشعار المعكوس:</b> النسخة السالبة من تصميم الشعار تستعمل للخلفيات داكنة اللون، ويظهر الاسم العربي فقط باللون الأصفر</small></button>
+      <button aria-pressed="false" data-src="img/ver_2.png"><i></i><b>2. النسخ الثانوية</b><small>تستخدم في حالات مخصوصة ويكون الشعار بلون واحد<br>الشعار الأسود: لإنتاج مواد خاصة.<br>الشعار الأبيض: لخلفيات خاصة.</small></button>
+    </div>
+    <div class="stage"><img src="img/ver_1.png" alt="نسخ الشعار"></div>
+  </div>
+</div></section>
+
+<section class="band" id="clearspace" style="background:var(--alt)"><div class="wrap">
+  <div class="num">6</div>
+  <h2>حيز الشعار</h2>
+  <div class="cs">
+    <div>
+      <p>لضمان ظهور الشعار بكل وضوح ينبغي أن يحاط شعار الأمانة دائماً بمساحة آمنة خالية من أي عناصر بصرية مثل نصوص أو صور أو رسومات قد تطغى عليه</p>
+      <p>تشكل المساحة الآمنة حول الشعار مع مساحة الشعار منطقة عزل آمنة تسمى حيز الشعار</p>
+      <p>يجب الالتزام بالمساحة الآمنة الموضحة في الشكل كحد أدنى لحيز الشعار. ويتم احتساب تلك المساحة بمقدار <b>رمز السيفين والنخلة المأخوذ من الشعار.</b></p>
+      <p>يجب الحرص على توفير أكبر حيز ممكن للشعار عند وضعه على التصاميم المختلفة</p>
+    </div>
+    <div class="card"><img src="img/clearspace.png" alt="مخطط حيز الشعار" style="width:100%;max-width:420px;margin-inline:auto"></div>
+  </div>
+</div></section>
+
+<section class="band" id="correct"><div class="wrap">
+  <div class="num">7</div>
+  <h2>الاستخدام الصحيح للشعار</h2>
+  <div class="cs">
+    <div class="txt">
+      <ol>
+        <li><b>الشعار الملون</b>
+          <ul><li>الخلفية البيضاء رسمية ولها الأولوية</li><li>يسمح بخلفيات فاتحة من ألوان الهوية، والأولوية للألوان الرئيسة في التصاميم الخارجية</li><li style="list-style:'* '">الأفضلية لدرجات الرمادي</li><li>يجب الحفاظ على تباين واضح، ودرجات الألوان الظاهرة أمثلة للحد الأقصى.</li></ul></li>
+        <li><b>الشعار المعكوس</b>
+          <ul><li>توضع نسخة الشعار المعكوس الرئيسة (الملونة) فقط على لون الأمانة الرئيس (الأخضر)</li><li>يسمح عند الحاجة لخلفيات بألوان رمزية باستخدام النسخة البيضاء، وعادة لاتكون تصاميم مؤسسية رسمية.</li></ul></li>
+      </ol>
+    </div>
+    <div class="card"><img src="img/correct.png" alt="أمثلة الاستخدام الصحيح للشعار: الظهور الرئيس والظهور الثانوي"></div>
+  </div>
+</div></section>
+
+<style>
+.mis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mis figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.mis .im{background:#fff;padding:14px;aspect-ratio:2/1;display:grid;place-items:center}
+.mis .im img{max-height:100%;object-fit:contain}
+.mis.full .im{padding:0}.mis.full .im img{width:100%;height:100%;object-fit:cover}
+.mis figcaption{padding:10px 14px;font-size:15px;display:flex;gap:8px;align-items:center}
+.mis figcaption::before{content:"✕";color:#c0392b;font-weight:700}
+.mis figcaption.ok::before{content:"✓";color:#2e8b57}
+@media(max-width:700px){.mis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="backgrounds" style="background:var(--alt)"><div class="wrap">
+  <div class="num">8</div>
+  <h2>الخلفيات غير المناسبة</h2>
+  <p class="sub">يجب الحفاظ على ظهور الشعار بوضوح كامل وأقصى تباين من الخلفيات التي يظهر عليها<br>تبين الأشكال الظاهرة أمثلة لاستخدامات خاطئة وخلفيات غير صحيحة</p>
+  <div class="mis full" id="bgs"></div>
+</div></section>
+
+<section class="band" id="misuse"><div class="wrap">
+  <div class="num">9</div>
+  <h2>استخدامات خاطئة</h2>
+  <p class="sub">يجب حماية الشعار من أي تغيير في شكله أو لونه، وتظهر هنا بعض الأمثلة لأخطاء شائعة</p>
+  <div class="mis" id="mis"></div>
+</div></section>
+
+<style>
+.fonts{display:grid;gap:10px}
+.fonts .row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fonts .row span{color:var(--mute)}
+.fonts .row b{font-weight:500;font-size:19px}
+.fonts .row a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:var(--dg);color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+@media(max-width:600px){.fonts .row{grid-template-columns:1fr;gap:2px}.fonts .row a{justify-self:start;margin-top:8px}}
+</style>
+<section class="band" id="type" style="background:var(--alt)"><div class="wrap">
+  <div class="num">10</div>
+  <h2>الخطوط</h2>
+  <p class="sub">نستخدم في هويتنا المؤسسية عائلة خطوط <span class="ltr">(Lyon Arabic Display App)</span> و<span class="ltr">(Ping AR + LT)</span> لكتابة النصوص ومختلف المحتوى الكتابي، مثل الأسماء والعناوين<br>وتتوفر الخطوط بأحرف عربية ولاتينية.</p>
+  <div class="cs">
+    <div class="fonts txt">
+      <div class="row"><span>خط</span><b class="ltr">Lyon Arabic Display App</b><a href="https://drive.google.com/drive/folders/1e9iXurEeaY_dD7S6dWi2DWcIJP96BldP?usp=drive_link" target="_blank" rel="noopener">↓ تحميل الخطوط</a></div>
+      <div class="row" style="display:block"><b>5 أوزان</b><ul style="margin:6px 0 0"><li>العناوين الرئيسة والثانوية.</li><li>أسماء الأشخاص.</li></ul></div>
+      <div class="row"><span>خط</span><b class="ltr">Ping AR + LT</b></div>
+      <div class="row" style="display:block"><b>9 أوزان</b><ul style="margin:6px 0 0"><li>العناوين الثانوية.</li><li>المحتوى الكتابي.</li></ul></div>
+      <p class="note" style="margin:4px 0 0"><b>* لكل وزن من الخطوط استخدام مختلف.</b></p>
+    </div>
+    <div class="card"><img src="img/fonts.png" alt="أوزان الخطوط واستخداماتها"></div>
+  </div>
+</div></section>
+
+<section class="band" id="textfmt"><div class="wrap">
+  <div class="num">11</div>
+  <h2>تنسيق النص</h2>
+  <div class="cs">
+    <div><p>يوضح الشكل مثالاً لتنسيق النص بتنويع أوزان ولون خطوط الهوية. والهدف هو تطبيق التصميم المثالي للمحتوى الكتابي مما يرفع من جودة تجربة القارئ</p></div>
+    <div class="card"><img src="img/textfmt.png" alt="مثال لتنسيق النص"></div>
+  </div>
+</div></section>
+
+<section class="band" id="graphic" style="background:var(--alt)"><div class="wrap">
+  <div class="num">12–13</div>
+  <h2>تصميم الجرافيك واستخدامه</h2>
+  <div class="cs" style="margin-bottom:clamp(28px,4vw,48px)">
+    <div><p>يعتبر الشكل الجرافيك عنصر بصري هام لإيصال الشعور بالقداسة والتي تمثل العالم الذي نهتم به في الأمانة</p></div>
+    <div class="card"><img src="img/gd.png" alt="تصميم الجرافيك"></div>
+  </div>
+  <div class="cs" data-swap>
+    <div class="txt">
+      <ul>
+        <li>يعمل الجرافيك أساساً كعنصر بصري رئيس في تصميم واجهات التطبيقات والأغلفة والصفحات الرئيسة، داعماً للشعار أو منفرداً.</li>
+        <li>ويسمح بظهوره كزخرفة لخلفية التصميم إلى جانب عناصر أخرى من صور ومحتوى</li>
+        <li>يفضل إلصاق الجرافيك بضلع واحد على الأقل من حافة التصميم وألا يظهر محلقاً بدون رباط، إلا في حالات الاضطرار لذلك</li>
+        <li>يستخدم فقط اللون الرئيس خلفية للجرافيك، ولا يسمح بلون آخر لا يوفر تبايناً كافياً</li>
+      </ul>
+      <div class="seg tabs"><button aria-pressed="true" data-src="img/gu1.png">1</button><button aria-pressed="false" data-src="img/gu2.jpg">2</button><button aria-pressed="false" data-src="img/gu3.jpg">3</button></div>
+    </div>
+    <div class="card"><img class="sw-img" src="img/gu1.png" alt="استخدام الجرافيك"></div>
+  </div>
+</div></section>
+
+<style>
+.palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.sw{display:block;width:100%;border:0;cursor:pointer;text-align:start;padding:14px 16px;min-height:170px;border-radius:14px;position:relative;direction:ltr}
+.sw b{display:block;font-size:19px;font-weight:600;letter-spacing:.02em}
+.sw small{display:block;font-size:13px;line-height:1.7;opacity:.92}
+.grp{font-size:18px;font-weight:600;margin:24px 0 10px;color:var(--br)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--dg);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.palette{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.palette{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="colors"><div class="wrap">
+  <div class="num">14</div>
+  <h2>تشكيلة الألوان</h2>
+  <div class="txt" style="max-width:860px">
+    <h3>1. الألوان الرئيسة</h3>
+    <p style="font-size:17px;margin:0 0 8px">اللون الأخضر والذهبي في رمز شعار الأمانة زائداً لون كتابة الاسم تمثل عناصر اللون الأساسية المرتبطة بهويتنا المؤسسية</p>
+    <p style="font-size:17px;margin:0">بناء عليه تتكون التشكيلة الرئيسة من الألوان الصانعة للتدرج وتستخدم لتمثيل الأمانة</p>
+  </div>
+  <div class="grp">الألوان الرئيسة</div>
+  <div class="palette" id="pal1"></div>
+  <div class="txt" style="max-width:860px">
+    <h3>2. الألوان الثانوية</h3>
+    <p style="font-size:17px;margin:0 0 8px">تشكيلة مساندة من ثلاث مجموعات ألوان: باردة ودافئة وحيادية</p>
+    <ul><li>يسمح بأي درجة فاتحة من كل لون</li><li>يجب الالتزام بعيارات الألوان الظاهرة</li><li>التطبيقات الرقمية <span class="ltr">RGB</span></li><li>ألوان الشبكة الإلكترونية <span class="ltr">Hex</span></li><li>ألوان الطباعة <span class="ltr">CMYK</span></li></ul>
+  </div>
+  <div class="grp">الألوان الثانوية</div>
+  <div class="palette" id="pal2"></div>
+  <div class="cs" style="grid-template-columns:1fr;margin-top:24px"><div class="card"><img src="img/tints.png" alt="تشكيلة الألوان ودرجاتها كما في الدليل"></div></div>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<section class="band" id="coloruse" style="background:var(--alt)"><div class="wrap">
+  <div class="num">15–16</div>
+  <h2>استخدام الألوان</h2>
+  <div class="cs" style="margin-bottom:clamp(28px,4vw,48px)">
+    <div class="txt">
+      <h3>استخدام الألوان 1</h3>
+      <p style="font-size:17px;margin:0 0 8px">يوضح الشكل مثالاً لاستخدام تشكيلة ألوان الهوية، بالملاحظات التالية</p>
+      <ul><li>الأولوية لاستخدام الألوان الرئيسة على واجهات التصاميم أو التطبيقات ذات الوجه الواحد.</li><li>استخدام درجات الألوان الأفتح يجعل الألوان الرئيسة كافية لتلوين عناصر عدة من المحتوى.</li><li>يجدر إبراز العناوين بألوان قوية من التشكيلة.</li><li>يفضل استخدام عناوين بيضاء اللون على الألوان الداكنة. ويسمح أيضاً بالألوان البراقة ذات التباين القوي معها.</li></ul>
+    </div>
+    <div class="card"><img src="img/cu1.jpg" alt="مثال لاستخدام الألوان 1"></div>
+  </div>
+  <div class="cs">
+    <div class="txt">
+      <h3>استخدام الألوان 2</h3>
+      <p style="font-size:17px;margin:0 0 8px">يوضح الشكل مثالا لاستخدام تشكيلة ألوان الهوية، بالملاحظات التالية</p>
+      <ul><li>تلوين المحتوى مثل الإنفوجرافيك أو البيانات باستخدام الألوان الرئيسة ثم بالاستعانة بالألوان الثانوية</li><li>المعيار في تلوين المحتوى
+        <ul style="list-style:'- '"><li>إذا ظهر في الواجهات فالأولوية للألوان الرئيسة ثم الثانوية لتلبية الاحتياج.</li><li>في الصفحات الداخلية يسمح باستخدام الألوان الثانوية لحاجة التصميم أو الترميز باللون.</li></ul></li></ul>
+    </div>
+    <div class="card"><img src="img/cu2.png" alt="مثال لاستخدام الألوان 2"></div>
+  </div>
+</div></section>
+
+<section class="band" id="icons"><div class="wrap">
+  <div class="num">17–18</div>
+  <h2>الأيقونات</h2>
+  <div class="cs" style="margin-bottom:clamp(28px,4vw,48px)">
+    <div class="txt">
+      <h3>رسم الأيقونات</h3>
+      <p style="font-size:17px;margin:0 0 8px">تستخدم الأيقونات عنصري الخط والانحناءات في رسم أشكال بسيطة وبأسلوب عصري</p>
+      <p style="font-size:17px;margin:0 0 8px">يستخدم الشبك لرسم الخطوط وتحدد الخطوط الحمراء أبعاد الأيقونة بمرونة للعديد من الأشكال</p>
+      <h3>سمات الأيقونات</h3>
+      <ul><li>الجمع بين الأركان الناعمة لتناسب هوية الأمانة، والرسم بمنحنيات كبيرة لعكس سمات العناية والتجاوب والتمكين.</li><li>الانطباع المنشود ودودة وعملية.</li></ul>
+    </div>
+    <div class="card"><img src="img/icons.png" alt="رسم الأيقونات"></div>
+  </div>
+  <div class="cs">
+    <div class="txt">
+      <h3>الأيقونات البيضاء</h3>
+      <p style="font-size:17px;margin:0 0 8px">ترسم الأيقونات بيضاء فقط في الحالات التالية</p>
+      <ul><li>على التدرج اللوني.</li><li>على القيمة الكاملة لألوان الهوية (100%).</li><li>على الألوان الداكنة.</li></ul>
+    </div>
+    <div class="card"><img src="img/icons_w.png" alt="الأيقونات البيضاء"></div>
+  </div>
+</div></section>
+
+<section class="band" id="agencies" style="background:var(--alt)"><div class="wrap">
+  <div class="num">19</div>
+  <h2>شعارات الوكالات</h2>
+  <div class="cs" data-swap>
+    <div class="txt">
+      <p style="font-size:17px">يوضح الشكل التالي أمثلة على كيفية إضافة اسم الوكالة بجانب شعار الأمانة</p>
+      <p class="note">* المسافة بين شعار الأمانة واسم الوكالة تعادل عرض رمز شعار الأمانة ينتصفها خط فاصل.</p>
+      <div class="seg tabs"><button aria-pressed="true" data-src="img/ag1.png">1</button><button aria-pressed="false" data-src="img/ag2.png">2</button><button aria-pressed="false" data-src="img/ag3.png">3</button></div>
+    </div>
+    <div class="card"><img class="sw-img" src="img/ag1.png" alt="شعارات الوكالات"></div>
+  </div>
+</div></section>
+
+<style>
+.apptabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin}
+.apptabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.apptabs button[aria-pressed=true]{background:var(--dg);border-color:var(--dg);color:#fff}
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.app .view{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f3f3ef;aspect-ratio:16/10;position:relative}
+.app .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.app h3{font-size:24px;margin:0 0 6px;font-weight:500}
+.app .meta2{color:var(--mute);margin:0 0 12px}
+.counter{font-size:14px;color:var(--mute);margin-bottom:6px}
+.nav2{display:flex;gap:8px;margin-top:16px}
+.nav2 button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+@media(max-width:760px){.app{grid-template-columns:1fr}}
+</style>
+<section class="band" id="apps"><div class="wrap">
+  <div class="num">20–22</div>
+  <h2>تطبيقات الهوية</h2>
+  <div class="apptabs" id="appTabs" role="group" aria-label="التطبيقات"></div>
+  <div class="app">
+    <div class="view"><img id="appImg" alt=""></div>
+    <div>
+      <div class="counter" id="appN"></div>
+      <h3 id="appT"></h3>
+      <p class="meta2" id="appM"></p>
+      <div class="seg" id="viewSeg"></div>
+      <div class="nav2"><button id="prev">السابق →</button><button id="next">← التالي</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.files a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.files .im{padding:18px;aspect-ratio:16/10;display:grid;place-items:center}
+.files .im img{max-height:120px;width:auto;max-width:100%;object-fit:contain}
+.files span{display:block;padding:10px 14px;font-size:14px;border-top:1px solid var(--line)}
+.dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:36px}
+.dl a{display:grid;place-items:center;gap:10px;text-align:center;text-decoration:none;color:var(--dg);border:1px solid var(--br);border-radius:18px;padding:22px 12px;background:var(--bg);font-size:18px;font-weight:500;min-height:120px}
+:root[data-theme=dark] .dl a{color:var(--lg)}
+@media (prefers-color-scheme:dark){.dl a{color:var(--lg)}}
+.dl a svg{width:40px;height:40px;stroke:var(--br)}
+@media(max-width:900px){.files,.dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.files,.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="files" style="background:var(--alt)"><div class="wrap">
+  <h2>ملفات الهوية</h2>
+  <p class="sub">لتحميل الملفات الأساسية للهوية البصرية يرجى الضغط على الروابط</p>
+  <div class="dl" id="dl"></div>
+  <h2 style="font-size:clamp(22px,3vw,30px)">ملفات الشعار</h2>
+  <div class="files">
+    <a href="img/logo_h.svg" target="_blank" rel="noopener"><div class="im" style="background:#fff"><img src="img/logo_h.svg" alt="الشعار الملون الأفقي"></div><span>الملون — أفقي</span></a>
+    <a href="img/logo_v.svg" target="_blank" rel="noopener"><div class="im" style="background:#fff"><img src="img/logo_v.svg" alt="الشعار الملون الرأسي"></div><span>الملون — رأسي</span></a>
+    <a href="img/logo_h_rev.svg" target="_blank" rel="noopener"><div class="im" style="background:#3A5E5A"><img src="img/logo_h_rev.svg" alt="الشعار المعكوس الأفقي"></div><span>المعكوس — أفقي</span></a>
+    <a href="img/logo_v_rev.svg" target="_blank" rel="noopener"><div class="im" style="background:#3A5E5A"><img src="img/logo_v_rev.svg" alt="الشعار المعكوس الرأسي"></div><span>المعكوس — رأسي</span></a>
+    <a href="img/logo_symbol.svg" target="_blank" rel="noopener"><div class="im" style="background:#fff"><img src="img/logo_symbol.svg" alt="الرمز"></div><span>الرمز</span></a>
+    <a href="img/logo_h_black.svg" target="_blank" rel="noopener"><div class="im" style="background:#fff"><img src="img/logo_h_black.svg" alt="الشعار الأسود الأفقي"></div><span>الأسود — أفقي</span></a>
+    <a href="img/logo_v_black.svg" target="_blank" rel="noopener"><div class="im" style="background:#fff"><img src="img/logo_v_black.svg" alt="الشعار الأسود الرأسي"></div><span>الأسود — رأسي</span></a>
+    <a href="img/logo_h_white.svg" target="_blank" rel="noopener"><div class="im" style="background:#242021"><img src="img/logo_h_white.svg" alt="الشعار الأبيض الأفقي"></div><span>الأبيض — أفقي</span></a>
+    <a href="img/logo_v_white.svg" target="_blank" rel="noopener"><div class="im" style="background:#242021"><img src="img/logo_v_white.svg" alt="الشعار الأبيض الرأسي"></div><span>الأبيض — رأسي</span></a>
+    <a href="img/logo_symbol_rev.svg" target="_blank" rel="noopener"><div class="im" style="background:#3A5E5A"><img src="img/logo_symbol_rev.svg" alt="الرمز المعكوس"></div><span>الرمز — معكوس</span></a>
+  </div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+/* تبديل الصور بالأزرار */
+document.querySelectorAll('[data-swap]').forEach(box=>{const img=box.querySelector('.stage img,.sw-img');
+ box.addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;box.querySelectorAll('button[data-src]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  img.style.opacity=0;setTimeout(()=>{img.src=b.dataset.src;img.style.opacity=1},150)})});
+
+const bgs=[["pattern","تجنب خلفيات الأنماط"],["color","تجنب خلفيات بألوان خارجة عن الهوية"],["photo","لا تضع الشعار على صور متعددة التفاصيل"],["rev","لا تضع الشعار المعكوس على غير اللون الرئيس"],["dark","لا تضع الشعار الملون على لون داكن"]];
+$('#bgs').innerHTML=bgs.map(m=>`<figure><div class="im"><img src="img/bg_${m[0]}.png" alt="${m[1]}"></div><figcaption>${m[1]}</figcaption></figure>`).join('');
+
+const mis=[["shift","إضغط زر (Shift) أثناء تغيير حجم الشعار",1],["stretch","تجنب تغيير أبعاد الشعار بضغط أو مط"],["shadow","لا تسقط للشعار ظلاً"],["sub","لا تصمم شعاراً فرعياً"],["design","لا تغير تصميم الشعار"],["color","لا تغير ألوان الشعار"],["quality","تجنب إنتاج الشعار بجودة متدنية"],["tilt","لا يسمح بإمالة الشعار"],["add","لا تضف عنصراً للشعار"]];
+$('#mis').innerHTML=mis.map(m=>`<figure><div class="im"><img src="img/mis_${m[0]}.png" alt="${m[1]}"></div><figcaption${m[2]?' class="ok"':''}>${m[1]}</figcaption></figure>`).join('');
+
+const P1=[["#26423F","38 66 63","83 54 65 47","26 -14 -2","78","#fff"],["#3A5E5A","58 94 90","79 45 59 27","37 -17 -2","68","#fff"],["#E1E1E1","225 225 225","11 8 8 0","90 0 0","12","#111"],["#9B7B38","155 123 56","35 46 96 13","54 7 43","51","#fff"],["#E2C372","226 195 114","11 21 69 0","80 3 47","23","#111"]];
+const P2=[["#37C9EB","55 201 235","62 0 6 0","75 -31 -29",null,"#111"],["#32A47A","50 164 122","77 12 67 1","60 -41 12",null,"#111"],["#FA971F","250 151 31","0 48 97 0","72 32 71",null,"#111"],["#724193","114 65 147","67 89 4 0","37 33 -38",null,"#fff"],["#575757","87 87 87","63 55 55 30","37 0 0",null,"#fff"]];
+const sw=c=>`<button class="sw" data-c="${c[0]}" style="background:${c[0]};color:${c[5]}"><b>${c[0]}</b><small>RGB ${c[1]}<br>CMYK ${c[2]}<br>LAB ${c[3]}${c[4]?'<br>GRAYSCALE '+c[4]:''}</small></button>`;
+$('#pal1').innerHTML=P1.map(sw).join('');$('#pal2').innerHTML=P2.map(sw).join('');
+const toast=$('#toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+document.querySelectorAll('.palette').forEach(p=>p.onclick=e=>{const b=e.target.closest('.sw');if(!b)return;const v=b.dataset.c;
+ try{navigator.clipboard.writeText(v).then(()=>say('تم نسخ '+v),()=>say(v))}catch(err){say(v)}});
+
+const dl=[["الشعارات","https://drive.google.com/drive/folders/1uhskNe-YKnjdd7KeCcX7f4Fvs6I7p0YD?usp=drive_link"],["الخطوط","https://drive.google.com/drive/folders/1e9iXurEeaY_dD7S6dWi2DWcIJP96BldP?usp=drive_link"],["عناصر الجرافيك","https://drive.google.com/drive/folders/13OXQRnCh7DgzFugbhOeeV_zq5cZ5dvS0?usp=drive_link"],["العروض التقديمية","https://drive.google.com/drive/folders/1zYFVw7wOjcMTG3vBibF_DSo6q_-Cbvjc?usp=drive_link"],["الهوية التحريرية","https://drive.google.com/drive/folders/1gJMdx32y7Id9iRQJi7_ZSp6TQpv5DdpM?usp=drive_link"]];
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3 3 3 3-3"/></svg>';
+$('#dl').innerHTML=dl.map(d=>`<a href="${d[1]}" target="_blank" rel="noopener">${ico}<span>${d[0]}</span></a>`).join('');
+
+const apps=[
+ ["بطاقة الموظف","card","",[["التصميم","img/card_flat.png"],["المحاكاة","img/card_m.jpg"]]],
+ ["التوقيع الإلكتروني","sign","",[["التصميم","img/sign_flat.png"]]],
+ ["حسابات السوشال ميديا","social","",[["التصميم","img/social_flat.jpg"]]],
+ ["أمثلة على تصاميم الصور المجمعة","collage","مقاس <span class='ltr'>1080 * 1920</span>",[["التصميم","img/ex_collage.jpg"]]],
+ ["أمثلة على تصاميم الاتفاقيات","agree","مقاس <span class='ltr'>1080 * 1920</span>",[["التصميم","img/ex_agree.jpg"]]],
+ ["أمثلة على تصاميم السوشال ميديا","s1","مقاس <span class='ltr'>1080 * 1920</span>",[["التصميم","img/ex_s1.jpg"]]],
+ ["أمثلة على تصاميم السوشال ميديا","s2","مقاس <span class='ltr'>1080 * 1350</span> — يستخدم عند الاحتياج",[["التصميم","img/ex_s2.jpg"]]],
+ ["أمثلة على تصاميم السوشال ميديا","s3","مقاس <span class='ltr'>1080 * 1080</span> — يستخدم عند الاحتياج",[["التصميم","img/ex_s3.jpg"]]]];
+const AT=$('#appTabs'),VS=$('#viewSeg'),AI=$('#appImg');let cur=0;
+const tabName=a=>a[0]+(a[2]?' · '+a[2].replace(/<[^>]+>/g,'').replace(/ — .*/,''):'');
+AT.innerHTML=apps.map((a,i)=>`<button aria-pressed="${i==0}" data-i="${i}">${tabName(a)}</button>`).join('');
+function setImg(src,t){AI.style.opacity=0;const im=new Image();im.onload=im.onerror=()=>{AI.src=im.src;AI.alt=t;AI.style.opacity=1};im.src=src}
+function showApp(i,user=true){cur=i;const a=apps[i];
+ $('#appT').textContent=a[0];$('#appM').innerHTML=a[2];$('#appN').textContent=`${i+1} من ${apps.length}`;
+ VS.style.display=a[3].length>1?'':'none';
+ VS.innerHTML=a[3].map((v,k)=>`<button aria-pressed="${k==0}" data-s="${v[1]}">${v[0]}</button>`).join('');
+ setImg(a[3][0][1],a[0]);
+ AT.querySelectorAll('button').forEach(x=>{const on=x.dataset.i==i;x.setAttribute('aria-pressed',on);if(on&&user)x.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
+AT.onclick=e=>{const b=e.target.closest('button');if(b)showApp(+b.dataset.i)};
+VS.onclick=e=>{const b=e.target.closest('button');if(!b)return;VS.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setImg(b.dataset.s,apps[cur][0]+' — '+b.textContent)};
+$('#prev').onclick=()=>showApp((cur-1+apps.length)%apps.length);
+$('#next').onclick=()=>showApp((cur+1)%apps.length);
+showApp(0,false);
+
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

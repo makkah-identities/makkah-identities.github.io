@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل الهوية – الطاهي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: رسمي ودافئ، دليل هوية مطبوع صار صفحة يتصفحها الفريق والجهات
+   IDEA: الكتيّب نفسه — كل قسم برقمه كما في الملف، بنفس قالب الهويات السابقة
+   PICTURE: الشعار في مربع أبيض فوق شريط العناصر، والتطبيقات الحقيقية
+   COLOUR and TYPE: بني داكن/زيتوني/كريمي الهوية؛ Readex Pro لواجهة الصفحة
+   LAYOUT: غلاف ملون، تنقل أفقي، أقسام كاملة العرض متناوبة الأرضية */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15100e);--alt:light-dark(#f7f5ef,#1e1714);--ink:light-dark(#2d1410,#ede7da);--mute:light-dark(#76665f,#b3a69c);--line:light-dark(#e6dfd2,#3a2c26);--ch:#2d1410;--ol:#8f7b32;--cr:#e2ddd0;--or:#96440c;--sl:#5b818e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}button{font:inherit;color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.4;margin:0 0 6px;font-weight:500;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;font-size:17px;max-width:70ch}
+.num{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 8px;background:var(--cr);color:var(--ch);font-weight:600;font-size:20px;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ch);color:#fff}
+button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ch);color:#fff;padding:clamp(28px,5vw,72px) max(5vw,16px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.5;margin:0 0 14px;font-weight:500;text-wrap:balance}
+.hero h1 span{color:var(--cr)}
+.hero .logo{background:#fff;border-radius:22px;padding:clamp(18px,3vw,36px);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.meta{display:flex;gap:10px 14px;flex-wrap:wrap;margin-top:22px;font-size:15px}
+.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;direction:ltr}
+.strip{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);margin-inline:calc(-1*max(5vw,16px))}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.strip{grid-template-columns:repeat(5,minmax(0,1fr))}.strip img:nth-child(n+6){display:none}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>دليل الهوية الإرشادي<br><span>الطاهي 2026</span></h1>
+      <div class="meta"><span>Visual identity</span></div>
+    </div>
+    <div class="logo"><img src="img/logo_black.svg" alt="شعار الطاهي"></div>
+  </div>
+  <div class="strip" aria-hidden="true">
+    <img src="img/el5.png" alt=""><img src="img/el4.png" alt=""><img src="img/el3.png" alt=""><img src="img/el2.png" alt=""><img src="img/el1.png" alt=""><img src="img/el10.png" alt=""><img src="img/el9.png" alt=""><img src="img/el8.png" alt=""><img src="img/el7.png" alt=""><img src="img/el6.png" alt="">
+  </div>
+</header>
+
+<style>
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:15px;min-height:40px;display:flex;align-items:center}
+nav.toc a.on{background:var(--ch);color:#fff}
+@media(max-width:900px){nav.toc{position:static}}
+</style>
+<nav class="toc" aria-label="أقسام الدليل"><div class="scroll">
+  <a href="#logo">الشعار</a><a href="#grid">شبكة الشعار</a><a href="#bw">الأبيض والأسود</a><a href="#clearspace">المساحة الهامشية</a><a href="#misuse">الاستخدامات الخاطئة</a><a href="#elements">الأنماط والعناصر</a><a href="#type">الخط</a><a href="#colors">الألوان</a><a href="#apps">التطبيقات</a><a href="#files">ملفات الشعار</a>
+</div></nav>
+
+<style>
+.anat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.anat .tabs{display:grid;gap:8px}
+.anat .tabs button{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 16px;cursor:pointer}
+.anat .tabs button b{font-weight:500;font-size:17px}.anat .tabs button small{grid-column:2;color:var(--mute);font-size:14.5px;line-height:1.8}
+.anat .tabs button i{grid-row:span 2;width:14px;height:14px;border-radius:50%;margin-top:8px;background:var(--line)}
+.anat .tabs button[aria-pressed=true]{border-color:var(--ch);background:var(--alt)}.anat .tabs button[aria-pressed=true] i{background:var(--ch)}
+.stage{background:var(--ol);border-radius:14px;padding:clamp(28px,5vw,64px);display:grid;place-items:center;min-height:320px;transition:background .25s}
+.stage img{height:clamp(180px,26vw,300px);width:auto;transition:opacity .25s}
+@media(max-width:760px){.anat{grid-template-columns:1fr}.anat .stage{order:-1}}
+</style>
+<section class="band" id="logo"><div class="wrap">
+  <div class="num">1.0</div>
+  <h2>الشعار</h2>
+  <p class="sub">فلسفة الشعار النصي والأيقوني</p>
+  <div class="anat">
+    <div class="tabs" id="anatTabs"></div>
+    <div class="stage" id="stage"><img id="anatImg" src="img/wordmark.svg" alt="الشعار النصي"></div>
+  </div>
+</div></section>
+
+<style>
+.dark{background:var(--ch);color:#fff}
+.dark .sub{color:#cdbfb6}
+.dark .num{background:var(--cr)}
+.gridimg{border-radius:14px;overflow:hidden}
+</style>
+<section class="band dark" id="grid"><div class="wrap">
+  <div class="num">1.2</div>
+  <h2>الشعار</h2>
+  <p class="sub">شبكة الشعار</p>
+  <div class="gridimg"><img src="img/grid.jpg" alt="شبكة شعار الطاهي"></div>
+</div></section>
+
+<style>
+.bw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bw figure{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+@media(max-width:600px){.bw{grid-template-columns:1fr}}
+</style>
+<section class="band" id="bw"><div class="wrap">
+  <div class="num">1.3</div>
+  <h2>الشعار</h2>
+  <p class="sub">الشعار بالأبيض والأسود</p>
+  <div class="bw">
+    <figure><img src="img/bw_light.jpg" alt="الشعار بالأسود"></figure>
+    <figure><img src="img/bw_dark.jpg" alt="الشعار بالأبيض"></figure>
+  </div>
+</div></section>
+
+<style>
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cs p{margin:0 0 14px;font-size:17px;max-width:46ch}
+.cs .card{background:#fff;border-radius:14px;padding:clamp(16px,3vw,32px);border:1px solid var(--line)}
+@media(max-width:760px){.cs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="clearspace" style="background:var(--alt)"><div class="wrap">
+  <div class="num">1.4</div>
+  <h2>الشعار</h2>
+  <p class="sub">المساحة الهامشية</p>
+  <div class="cs">
+    <div><p>لظهور الشعار بشكل مثالي يجب الحفاظ عليه من تداخل العناصر الأخرى مثل العناوين والصور؛ لذلك يتوجب حماية الشعار بمساحة فارغة تحيطه من جميع الجهات</p></div>
+    <div class="card"><img src="img/clearspace.png" alt="مخطط المساحة الهامشية حول الشعار والشعار الأيقوني"></div>
+  </div>
+</div></section>
+
+<style>
+.mis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mis figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.mis .im{background:#fff;padding:16px;aspect-ratio:16/10;display:grid;place-items:center}
+.mis .im img{max-height:100%;object-fit:contain}
+.mis figcaption{padding:10px 14px;font-size:15px;display:flex;gap:8px;align-items:flex-start;line-height:1.6}
+.mis figcaption::before{content:"✕";color:#c0392b;font-weight:700}
+@media(max-width:900px){.mis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="misuse"><div class="wrap">
+  <div class="num">1.5</div>
+  <h2>الشعار</h2>
+  <p class="sub">الاستخدامات الخاطئة</p>
+  <div class="mis" id="mis"></div>
+</div></section>
+
+<style>
+.els{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:980px}
+.els img{width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:10px}
+@media(max-width:600px){.els{gap:8px}}
+</style>
+<section class="band" id="elements" style="background:var(--alt)"><div class="wrap">
+  <div class="num">2.0</div>
+  <h2>الأنماط والعناصر</h2>
+  <div class="els">
+    <img src="img/el5.png" alt="عنصر"><img src="img/el4.png" alt="عنصر"><img src="img/el3.png" alt="عنصر"><img src="img/el2.png" alt="عنصر"><img src="img/el1.png" alt="عنصر">
+    <img src="img/el10.png" alt="عنصر"><img src="img/el9.png" alt="عنصر"><img src="img/el8.png" alt="عنصر"><img src="img/el7.png" alt="عنصر"><img src="img/el6.png" alt="عنصر">
+  </div>
+</div></section>
+
+<style>
+.fonts{display:grid;gap:10px;max-width:760px}
+.fonts .row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fonts .row span{color:var(--mute)}
+.fonts .row b{font-weight:400;font-size:20px;direction:ltr;text-align:right}
+@media(max-width:600px){.fonts .row{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="type"><div class="wrap">
+  <div class="num">3.0</div>
+  <h2>الخط</h2>
+  <div class="fonts">
+    <div class="row"><span>الخط العربي</span><b>Scheherazade New</b></div>
+    <div class="row"><span>الخط الإنجليزي</span><b>San de More Demo</b></div>
+  </div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sw{display:block;width:100%;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg);cursor:pointer;text-align:start;padding:0}
+.sw i{display:block;height:130px}
+.sw span{display:block;padding:12px 14px;line-height:1.7;direction:ltr;text-align:left}
+.sw span b{display:block;font-weight:600;font-size:16px}
+.sw span small{display:block;font-size:13.5px;color:var(--mute)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ch);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="colors" style="background:var(--alt)"><div class="wrap">
+  <div class="num">4.0</div>
+  <h2>الألوان</h2>
+  <div class="cols" id="cols"></div>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+.apptabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin}
+.apptabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px}
+.apptabs button[aria-pressed=true]{background:var(--ch);border-color:var(--ch);color:#fff}
+.app{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.app .view{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f4f1ea;aspect-ratio:16/10;display:grid;place-items:center}
+.app .view img{width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.app h3{font-size:24px;margin:0 0 12px;font-weight:500}
+.counter{font-size:14px;color:var(--mute);margin-bottom:6px}
+.nav2{display:flex;gap:8px;margin-top:16px}
+.nav2 button{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer}
+@media(max-width:760px){.app{grid-template-columns:1fr}}
+</style>
+<section class="band" id="apps"><div class="wrap">
+  <div class="num">5.0</div>
+  <h2>التطبيقات</h2>
+  <div class="apptabs" id="appTabs" role="group" aria-label="التطبيقات"></div>
+  <div class="app">
+    <div class="view"><img id="appImg" alt=""></div>
+    <div>
+      <div class="counter" id="appN"></div>
+      <h3 id="appT"></h3>
+      <div class="seg" id="viewSeg"></div>
+      <div class="nav2"><button id="prev">السابق →</button><button id="next">← التالي</button></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.files{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.files a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.files .im{padding:20px;aspect-ratio:1;display:grid;place-items:center}
+.files .im img{max-height:100%}
+.co{margin-top:40px;display:flex;justify-content:center;background:#fff;border-radius:16px;padding:clamp(16px,3vw,28px)}
+.co img{max-width:680px;width:100%}
+@media(max-width:900px){.files{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="files" style="background:var(--alt)"><div class="wrap">
+  <h2>ملفات الشعار</h2>
+  <div class="files" id="files5"></div>
+  <div class="co"><img src="img/cobrand.png" alt="شعارات أمانة العاصمة المقدسة وشتاء مكة والطاهي"></div>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const anat=[["wordmark","الشعار النصي","استُلهمت حروف الشعار من الخط الديواني لإضفاء طابع كلاسيكي يجمع بين الأصالة والمرونة، بما يتناسب مع طبيعة فعالية الطهي. كما صُمّم حرف الطاء بأسلوب مستوحىً من قبعة الشيف، ليشكّل العنصر الأيقوني للشعار ويربط هويته البصرية بمجال الطهي","#8f7b32"],
+["icon_cream","الشعار الأيقوني","يجسّد الشعار الأيقوني قبعة الطاهي بأسلوب كلاسيكي بلمسة تعكس الأصالة وتضفي على الهوية طابعًا تراثيًا مميزًا يتناسب مع أجواء فعالية الطهي.","#8f7b32"]];
+const at=$('#anatTabs'),ai=$('#anatImg'),st=$('#stage');
+at.innerHTML=anat.map((a,i)=>`<button aria-pressed="${i==0}" data-i="${i}"><i></i><b>${a[1]}</b><small>${a[2]}</small></button>`).join('');
+at.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=anat[b.dataset.i];at.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));ai.style.opacity=0;setTimeout(()=>{ai.src=`img/${a[0]}.svg`;ai.alt=a[1];st.style.background=a[3];ai.style.opacity=1},150)};
+
+const mis=[["add","إضافة عناصر على الشعار"],["effect","إضافة تأثيرات"],["colors","تعدد ألوان الشعار"],["opacity","تغيير شفافية الشعار"],["contrast","عدم تباين الشعار مع الخلفية"],["resize","تغيير أبعاد الشعار"],["skew","إمالة الشعار"],["outline","إنشاء الشعار باستخدام الحدود"]];
+$('#mis').innerHTML=mis.map(m=>`<figure><div class="im"><img src="img/mis_${m[0]}.png" alt="${m[1]}"></div><figcaption>${m[1]}</figcaption></figure>`).join('');
+
+const cols=[["Olive green","#8f7b32","143, 123, 50","0, 40, 44, 100, 14"],["Cream","#e2ddd0","226, 221, 208","0, 10, 10, 17, 0"],["Slate blue","#5b818e","91, 129, 142","0.72, 37, 36, 5"],["Dark chocolate","#2d1410","45, 20, 16","0, 53, 76, 71, 77"],["Burnt orange","#96440c","150, 68, 12","0 ,24, 84, 100, 20"]];
+$('#cols').innerHTML=cols.map(c=>`<button class="sw" data-c="${c[1]}"><i style="background:${c[1]}"></i><span><b>${c[0]}</b><small>HEX ${c[1].slice(1)}</small><small>RGB ${c[2]}</small><small>CMYK ${c[3]}</small></span></button>`).join('');
+const toast=$('#toast');let tt;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)};
+$('#cols').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;const v=b.dataset.c;
+ try{navigator.clipboard.writeText(v).then(()=>say('تم نسخ '+v),()=>say(v))}catch(err){say(v)}};
+
+const apps=[["التيشيرت",[["التصميم","a11"],["المحاكاة","a12"]]],["البطاقة التعريفية",[["المحاكاة","a13"]]]];
+const AT=$('#appTabs'),VS=$('#viewSeg'),AI=$('#appImg');let cur=0;
+AT.innerHTML=apps.map((a,i)=>`<button aria-pressed="${i==0}" data-i="${i}">${a[0]}</button>`).join('');
+function setImg(n,t){AI.style.opacity=0;const im=new Image();im.onload=im.onerror=()=>{AI.src=im.src;AI.alt=t;AI.style.opacity=1};im.src=`img/${n}.jpg`}
+function showApp(i,user=true){cur=i;const a=apps[i];
+ $('#appT').textContent=a[0];$('#appN').textContent=`${i+1} من ${apps.length}`;
+ VS.innerHTML=a[1].map((x,j)=>`<button aria-pressed="${j==0}" data-n="${x[1]}">${x[0]}</button>`).join('');
+ setImg(a[1][0][1],a[0]+' — '+a[1][0][0]);
+ AT.querySelectorAll('button').forEach(x=>{const on=x.dataset.i==i;x.setAttribute('aria-pressed',on);if(on&&user)x.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}
+AT.onclick=e=>{const b=e.target.closest('button');if(b)showApp(+b.dataset.i)};
+VS.onclick=e=>{const b=e.target.closest('button');if(!b)return;VS.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));setImg(b.dataset.n,apps[cur][0]+' — '+b.textContent)};
+$('#prev').onclick=()=>showApp((cur-1+apps.length)%apps.length);
+$('#next').onclick=()=>showApp((cur+1)%apps.length);
+showApp(0,false);
+
+const files=[["logo_cream","#2d1410"],["logo_black","#e2ddd0"],["wordmark","#8f7b32"],["icon_cream","#8f7b32"],["icon_dark","#e2ddd0"]];
+$('#files5').innerHTML=files.map(f=>`<a href="img/${f[0]}.svg" target="_blank" rel="noopener"><div class="im" style="background:${f[1]}"><img src="img/${f[0]}.svg" alt="شعار الطاهي"></div></a>`).join('');
+
+const links=[...document.querySelectorAll('nav.toc a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
