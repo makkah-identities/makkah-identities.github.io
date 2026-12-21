@@ -633,7 +633,7 @@ try{const K=KEYS[KEYS.length-1];cam.position.copy(K.p);cam.lookAt(K.l);cam.aspec
  renderer.setSize(Math.max(2,innerWidth),Math.max(2,innerHeight),false);
  Object.assign(sun.shadow.camera,{left:-320,right:320,top:320,bottom:-320});sun.shadow.camera.updateProjectionMatrix();sun.position.set(-80,115,-300);sun.target.position.set(0,0,-270);
  renderer.compile(scene,cam);texOf(scene).forEach(t=>{try{if(t.isCanvasTexture)renderer.initTexture(t)}catch(e){}});
- const fogF=scene.fog.far;scene.fog.far=5000;renderer.setScissorTest(true);renderer.setScissor(0,0,1,1);renderer.setViewport(0,0,1,1);renderer.render(scene,cam);renderer.setScissorTest(false);scene.fog.far=fogF}catch(e){}
+ const fogF=scene.fog.far;scene.fog.far=5000;renderer.setScissorTest(true);renderer.setScissor(0,0,1,1);renderer.setViewport(0,0,1,1);renderer.render(scene,cam);renderer.setScissorTest(false);const vs=renderer.getSize(new THREE.Vector2());renderer.setScissor(0,0,vs.x,vs.y);renderer.setViewport(0,0,vs.x,vs.y);scene.fog.far=fogF}catch(e){}
 
 /* ================= الواجهة ================= */
 const panel=$('#panel'),ovA=$('#ovA'),ovB=$('#ovB'),ovH=$('#ovH'),rail=$('#rail'),tags=$('#tags');
@@ -663,7 +663,7 @@ qi.addEventListener('keydown',e=>{if(e.key==='Enter'){const h=hits();if(h.length
 
 /* ================= الحلقة ================= */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(v,a,b)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
-let W=0,H=0;function size(){W=pin.clientWidth;H=pin.clientHeight;if(!W||!H)return;const mob=innerWidth<=760;if(mob!==MOB){MOB=mob;buildKeys()}renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+let W=0,H=0;function size(){W=pin.clientWidth;H=pin.clientHeight;if(!W||!H)return;const mob=innerWidth<=760;if(mob!==MOB){MOB=mob;buildKeys()}const sz=renderer.getSize(new THREE.Vector2());if(!(MOB&&sz.x===W&&sz.y>0&&Math.abs(sz.y-H)<sz.y*.25))renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
 if(window.ResizeObserver)new ResizeObserver(()=>size()).observe(pin);
 size();addEventListener('resize',size);
 let pS=0,last=performance.now(),T=0;const P=new THREE.Vector3(),Lk=new THREE.Vector3(),tmp=new THREE.Vector3();
@@ -672,7 +672,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)
  if(!RM)T+=dt;
  const pt=cl(-r.top/span());pS+=(pt-pS)*(1-Math.exp(-dt*9));const p=Math.abs(pt-pS)<.0003?pt:pS;
  const f=p*(KEYS.length-1),k=Math.min(KEYS.length-2,Math.floor(f)),t=f-k,A=KEYS[k],B=KEYS[k+1];
- const m=sm(t,.28,1);
+ const m=A.kind==='intro'?sm(t,.03,1):sm(t,.28,1);
  P.lerpVectors(A.p,B.p,m);Lk.lerpVectors(A.l,B.l,m);
  if(A.kind==='d'&&B.kind==='d')P.y+=Math.sin(m*Math.PI)*6;
  if(!RM&&A.kind==='intro'&&t<.3)P.x+=Math.sin(T*.25)*2;
