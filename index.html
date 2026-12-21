@@ -108,7 +108,7 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <section class="m3" id="m3" aria-label="جولة في مدينة الهويات">
  <div class="pin" id="pin">
   <div id="dusk" aria-hidden="true"></div><canvas id="gl" aria-hidden="true"></canvas>
-  <div class="top"><img src="img/amanah.png" alt="أمانة العاصمة المقدسة"><nav aria-label="أقسام الموقع"><a href="#all">الهويات</a></nav></div>
+  <div class="top"><img src="img/amanah.webp" alt="أمانة العاصمة المقدسة"><nav aria-label="أقسام الموقع"><a href="#all">الهويات</a></nav></div>
   <div class="ov a" id="ovA"><h1>الدليل الإرشادي <em>للهويات البصرية</em></h1><p>هويات أمانة العاصمة المقدسة في مكان واحد</p></div>
   <div class="ov hint" id="ovH" role="img" aria-label="انزل للأسفل"><i></i></div>
   <div id="tags"></div>
@@ -173,7 +173,7 @@ footer .wrap{position:relative;display:flex;justify-content:space-between;align-
 footer img{height:clamp(44px,5vw,60px);width:auto}
 footer span{font-size:15px}
 </style>
-<footer><div class="wrap"><img src="img/amanah.png" alt="أمانة العاصمة المقدسة"><span>الدليل الإرشادي للهويات البصرية</span></div></footer>
+<footer><div class="wrap"><img src="img/amanah.webp" alt="أمانة العاصمة المقدسة"><span>الدليل الإرشادي للهويات البصرية</span></div></footer>
 
 <script>
 {
@@ -198,7 +198,7 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=t=>String(t).toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
 const match=(x,q)=>!q||norm(x.name+' '+x.sub+' '+(x.keys||'')).includes(q);
-const tiles=(p,n)=>Array.from({length:n},(_,i)=>`<span style="background-image:url(img/pt_${p[i%p.length]}.jpg)"></span>`).join('');
+const tiles=(p,n)=>Array.from({length:n},(_,i)=>`<span style="background-image:url(img/pt_${p[i%p.length]}.webp)"></span>`).join('');
 const shade=c=>`<span class="shade" style="background:linear-gradient(160deg,${c}cc,${c}66 55%,${c}dd)"></span>`;
 const arrow='<b aria-hidden="true">←</b>';
 const sw=(cs,n)=>`<div class="sw">${cs.slice(0,n).map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
