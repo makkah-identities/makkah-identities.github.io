@@ -71,7 +71,7 @@ const ZEND=zOf(N-1)-60;const ZSTART=140;
 
 /* ================= التضاريس: وادٍ رملي تحيط به جبال مكة ================= */
 function heightAt(x,z){const ax=Math.abs(x),mX=ss(85,300,ax+28*vn(z/60,3.1)),mZ=Math.max(ss(ZEND-60,ZEND-260,z),ss(ZSTART+40,ZSTART+240,z)*ss(20,120,ax));const m=Math.max(mX,mZ);
- return m*(Math.pow(ridged(x/260,z/260),1.4)*190+fbm(x/70,z/70)*24)+(1-m)*fbm(x/30,z/30)*.6}
+ return m*(Math.pow(ridged(x/260,z/260),1.4)*190+fbm(x/70,z/70)*24)+(1-m)*fbm(x/30,z/30)*.6*ss(12,26,ax)}
 {const W=1600,L=ZSTART-ZEND+900,zc=(ZSTART+ZEND)/2;const sx=LITE?150:240,sz=Math.round(sx*L/W);
  const g=new THREE.PlaneGeometry(W,L,sx,sz);g.rotateX(-Math.PI/2);g.translate(0,0,zc);
  const p=g.attributes.position,col=new Float32Array(p.count*3);
@@ -136,8 +136,8 @@ for(let z=-12;z>ZEND+20;z-=LITE?20:15)for(const sx of [-1,1]){if(z>-10&&z<45)con
   x.strokeStyle='#8c6c2e';x.lineWidth=2;const R=22;
   const star=(cx,cy,r)=>{x.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/16,rr=i%2?r*.55:r;x.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}x.closePath();x.stroke()};
   for(let i=-1;i<=w/(R*2)+1;i++)for(let j=-1;j<=h/(R*2)+1;j++){const cx=i*R*2+(j%2?R:0),cy=j*R*1.75;star(cx,cy,R*.95);x.beginPath();x.arc(cx,cy,R*.3,0,7);x.stroke()}},rep);
- const WH=M('#eeebe4',{roughness:.65}),GD=METAL('#c9a862',.38);
- const LAT=M('#ffffff',{map:lattice([1/8,1/3]),roughness:.45,metalness:.3,emissive:'#5a4318',emissiveIntensity:.12,side:THREE.DoubleSide});
+ const WH=M('#eeebe4',{roughness:.65,emissive:'#7a6a55',emissiveIntensity:.55}),GD=METAL('#c9a862',.38);
+ const LAT=M('#ffffff',{map:lattice([1/8,1/3]),roughness:.45,metalness:.3,emissive:'#6a5020',emissiveIntensity:.35,side:THREE.DoubleSide});
  const SP=38,HF=4.4,YC=13.5,DEP=12,UP=10.5;const slope=(YC-HF)/SP,th=Math.atan(slope);
  const hAt=u=>1.2+3.2*Math.pow(Math.max(0,(u-.2)/.8),1.4);
  for(const sx of [-1,1]){
@@ -663,7 +663,7 @@ qi.addEventListener('keydown',e=>{if(e.key==='Enter'){const h=hits();if(h.length
 
 /* ================= الحلقة ================= */
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sm=(v,a,b)=>{const t=cl((v-a)/(b-a));return t*t*(3-2*t)};
-let W=0,H=0;function size(){W=pin.clientWidth;H=pin.clientHeight;if(!W||!H)return;const mob=innerWidth<=760;if(mob!==MOB){MOB=mob;buildKeys()}const sz=renderer.getSize(new THREE.Vector2());if(!(MOB&&sz.x===W&&sz.y>0&&Math.abs(sz.y-H)<sz.y*.25))renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+let W=0,H=0;function size(){W=pin.clientWidth;H=pin.clientHeight;if(!W||!H)return;const mob=innerWidth<=760;if(mob!==MOB){MOB=mob;buildKeys()}const sz=renderer.getSize(new THREE.Vector2());if(!(MOB&&sz.x===W&&sz.y>0&&Math.abs(sz.y-H)<sz.y*.25))renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();if(cam.position.lengthSq())renderer.render(scene,cam)}
 if(window.ResizeObserver)new ResizeObserver(()=>size()).observe(pin);
 size();addEventListener('resize',size);
 let pS=0,last=performance.now(),T=0;const P=new THREE.Vector3(),Lk=new THREE.Vector3(),tmp=new THREE.Vector3();
