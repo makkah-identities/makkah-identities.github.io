@@ -205,7 +205,7 @@ const IDS=[
  {name:"درفت DRIFT",sub:"بطولة مكة الأولى للدرفت",url:"guides/drift/index.html",logo:"img/id_drift.svg",bg:"#28387D",colors:["#28387D","#9BD6CF","#BF85BA","#E2E98F","#2B2A28"],pats:["drift1","drift3","drift5","drift6","drift8","drift10"],keys:"drift سيارات سباق تفحيط",group:"شتاء مكة",year:2026},
  {name:"بلايستيشن",sub:"مقترح هوية «بلايستيشن» 2026",url:"guides/playstation/index.html",logo:"img/id_ps.svg",bg:"#443bed",colors:["#7e3aee","#12f287","#ff2e9b","#fff113","#443bed"],pats:["ps1","ps2","ps3","ps5","ps7","ps8"],keys:"playstation بلاي ستيشن بلاستيشن العاب قيمنق جيمنق",group:"شتاء مكة",year:2026},
  {name:"مرافد",sub:"ملتقى الإعاشة والإمداد",url:"guides/marafed/index.html",accent:"#1F997D",logo:"img/id_marafed.svg",bg:"#63142A",colors:["#63142A","#983620","#027C64","#B23D5B","#D2693A","#1F997D"],pats:["mr1","mr4","mr2","mr5","mr3","mr6"],keys:"marafed catering supply forum الاعاشة الإعاشة الامداد الإمداد ملتقى",group:"",year:2027},
- {name:"سليم وجميلة",sub:"دليل الهوية الإرشادي – سليم وجميلة",url:"guides/salim/index.html",accent:"#F04F82",logo:"img/id_salim.webp",bg:"#5D50A2",colors:["#5D50A2","#F04F82","#FE733A","#F0453C","#EDEAD7"],pats:["sj1","sj2","sj3","sj4","sj5","sj6"],floor:"sj0",keys:"salim jamila jameela سليم جميلة جميله شخصيات كرتون أطفال",group:"",year:""}
+ {name:"سليم وجميلة",pin:true,sub:"دليل الهوية الإرشادي – سليم وجميلة",url:"guides/salim/index.html",accent:"#F04F82",logo:"img/id_salim.webp",bg:"#5D50A2",colors:["#5D50A2","#F04F82","#FE733A","#F0453C","#EDEAD7"],pats:["sj1","sj2","sj3","sj4","sj5","sj6"],floor:"sj0",keys:"salim jamila jameela سليم جميلة جميله شخصيات كرتون أطفال",group:"",year:""}
 ];
 /* ============================================================ */
 const $=s=>document.querySelector(s);
@@ -223,7 +223,7 @@ const lum=h=>{const c=hexRGB(h).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);
 const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const sat=h=>{const c=hexRGB(h);return Math.max(...c)-Math.min(...c)};
 const accentOf=x=>{if(x.accent)return x.accent;const bg=x.bg;let best=null,bs=-1;for(const c of x.colors){if(c.toLowerCase()===bg.toLowerCase())continue;const k=contrast(c,bg);if(k<2.2)continue;const sc=Math.min(k,7)*(.6+sat(c));if(sc>bs){bs=sc;best=c}}return best||(lum(bg)>.4?'#26423F':'#ffffff')};
-const ORDER=(()=>{const L=[];const am=UMBRELLAS.find(u=>/أمانة/.test(u.name));if(am)L.push(am);UMBRELLAS.filter(u=>u!==am).forEach(u=>{L.push(u);IDS.filter(x=>x.group===u.name).forEach(x=>L.push(x))});IDS.filter(x=>!L.includes(x)).forEach(x=>L.push(x));return L})();
+const ORDER=(()=>{const L=[];const am=UMBRELLAS.find(u=>/أمانة/.test(u.name));if(am)L.push(am);IDS.filter(x=>x.pin).forEach(x=>L.push(x));UMBRELLAS.filter(u=>u!==am).forEach(u=>{L.push(u);IDS.filter(x=>x.group===u.name).forEach(x=>L.push(x))});IDS.filter(x=>!L.includes(x)).forEach(x=>L.push(x));return L})();
 const card=x=>`<a class="card" href="${esc(x.url)}" style="--hx:${x.bg};--ha:${accentOf(x)}"><div class="mosaic"><div class="tiles">${tiles(x.pats,6)}</div>${shade(x.bg)}<div class="plate"><img src="${x.logo}" alt="شعار ${esc(x.name)}"></div></div><div class="txt"><h3>${esc(x.name)}</h3><p>${esc(x.sub)}</p><div class="row"><span class="go"><b aria-hidden="true">←</b>افتح الدليل</span>${sw(x.colors,6)}</div></div></a>`;
 const plural=n=>n===2?'هويتان':n>2&&n<11?n+' هويات':n+' هوية';
 function render(raw=''){
