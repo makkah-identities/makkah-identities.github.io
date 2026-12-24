@@ -578,6 +578,55 @@ const fans=[];for(let r=0;r<2;r++)for(let k=0;k<(LITE?8:12);k++)fans.push([-10.2
  glow(g,0,4,-7.2,6,'#f0c890',.2);fireworks(g,['#d4ac55','#ffc24a',c[1]],14,3,14)};
 
 
+/* --- سليم وجميلة: حيّ سكني مكّي (مشربيات خشبية) تتوسطه الشخصيتان الرئيسيتان بالحجم الكبير، وخلفهما بقية الشخصيات كصورة عائلية، ولوحة الشعار --- */
+BUILD.salim=(g,c)=>{const PU=c[0],PK=c[1],OR=c[2],RE=c[3],BE=c[4]||'#EDEAD7';const P='guides/salim/img/';
+ /* أرضية الساحة: دائرة بيج بإطار وردي */
+ const rug=put(g,new THREE.CircleGeometry(7.6,48),M(BE,{roughness:.85}),0,.03,1.2);rug.rotation.x=-Math.PI/2;rug.castShadow=false;
+ torus(g,7.6,.12,M(PK,{roughness:.5}),0,.05,1.2,64);
+ for(const [r0,r1,col] of [[6.6,6.9,PU],[6,6.2,OR],[5.5,5.65,PK]]){const rg=put(g,new THREE.RingGeometry(r0,r1,64),M(col,{roughness:.6}),0,.045,1.2);rg.rotation.x=-Math.PI/2;rg.castShadow=false}
+ /* عمارتان سكنيتان بمشربيات خشبية مثل مواقع الدليل */
+ const WH=M('#eadfc8',{roughness:.7}),ST=M('#d9bf91',{roughness:.8}),WD=M('#b8743c',{roughness:.6}),GL=M('#bcd6e4',{roughness:.1,metalness:0,emissive:'#bcd6e4',emissiveIntensity:.15,envMapIntensity:1.2});
+ const louv=tex(64,128,(x,w,h)=>{x.fillStyle='#a8652f';x.fillRect(0,0,w,h);for(let y=0;y<h;y+=8){x.fillStyle='#c98a4e';x.fillRect(0,y,w,4);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,y+4,w,1)}});
+ const LV=M('#ffffff',{map:louv,roughness:.6});
+ for(const sx of [-1,1]){const b=new THREE.Group();b.position.set(sx*9.2,0,-6.2);b.rotation.y=-sx*.38;g.add(b);
+  rbox(b,7,10.5,5,WH,0,0,0,0,.15);box(b,7.1,2.2,5.1,ST,0,0,0);box(b,7.2,.25,5.2,ST,0,10.5,0);
+  for(let f=0;f<3;f++)for(const wx of [-2.2,0,2.2]){const y=2.9+f*2.6;
+   if(wx===0){box(b,1.3,1.9,.1,LV,wx,y,2.53)}else{box(b,1.2,1.7,.08,GL,wx,y+.1,2.53);box(b,1.4,.12,.3,ST,wx,y-.05,2.6)}}
+  box(b,1.8,1.9,.1,M('#7a4a26',{roughness:.6}),0,.05,2.53);box(b,2.4,.2,1,ST,0,2.1,2.9);
+  for(let f=1;f<3;f++){box(b,2.6,.12,1.1,ST,-sx*2.2,2.3+f*2.6,3.05);for(let k=0;k<6;k++)cyl(b,.03,.03,.7,METAL('#d8d8d8'),-sx*2.2-1.2+k*.48,2.42+f*2.6,3.55,6)}
+  /* أحواض زهور أمام العمارة */
+  rbox(b,5.6,.6,1,ST,0,0,3.4,0,.1);for(let k=0;k<12;k++)ball(b,.26,M([PK,'#ffffff','#e85d9a','#f7c5d8'][k%4],{roughness:.8}),-2.5+k*.45,.75+.1*Math.sin(k*2),3.4+.2*Math.cos(k*3),8)}
+ /* لوحة الشعار بين العمارتين */
+ const sg=new THREE.Group();sg.position.set(0,0,-7.4);g.add(sg);
+ for(const sx of [-1,1])cyl(sg,.12,.14,10,METAL('#cfcfcf'),sx*2.6,0,0,10);
+ rbox(sg,7,4.4,.4,M(PU,{roughness:.45}),0,9.9,0,0,.45);
+ const lg=put(sg,new THREE.PlaneGeometry(6.2,3.83),new THREE.MeshBasicMaterial({map:imgPlaneTex('img/id_salim.webp',1024,632,null,8,0),transparent:true,toneMapped:false}),0,12.1,.22);lg.castShadow=false;
+ /* أعلام زينة بين العمارتين */
+ const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.Float32BufferAttribute([-.28,0,0,.28,0,0,0,-.55,0],3));tri.computeVertexNormals();
+ const flags=[];for(const [a,b,sag] of [[[-6.4,9.6,-4.2],[6.4,9.6,-4.2],1.3],[[-6.8,7.4,-3],[6.8,7.4,-3],1]]){const n=18;
+  for(let i=0;i<n;i++){const t=(i+.5)/n;const f=new THREE.Mesh(tri,new THREE.MeshStandardMaterial({color:[PK,OR,RE,BE,PU][i%5],side:THREE.DoubleSide,roughness:.7}));f.position.set(a[0]+(b[0]-a[0])*t,a[1]-sag*4*t*(1-t),a[2]);g.add(f);flags.push(f)}
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([...Array(12)].map((_,i)=>{const t=i/11;return new THREE.Vector3(a[0]+(b[0]-a[0])*t,a[1]-sag*4*t*(1-t),a[2])})),new THREE.LineBasicMaterial({color:'#555'})))}
+ ANIM.push(t=>flags.forEach((f,i)=>{f.rotation.x=.25*Math.sin(t*2.2+i*.7)}));
+ /* الشخصيات: لوحات مقصوصة تلتفت دائماً نحو الكاميرا */
+ const ped=(x,z,r,col)=>{cyl(g,r,r*1.06,.45,M(col,{roughness:.4}),x,0,z,32);torus(g,r+.02,.05,M('#ffffff',{roughness:.4}),x,.45,z,40)};
+ const tl=new THREE.TextureLoader();const figs=[];
+ const fig=(img,x,z,h,col,r=1)=>{ped(x,z,r,col);const t=tl.load('img/sj_'+img+'.webp',tx=>{m.userData.a=tx.image.width/tx.image.height});t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1).translate(0,.5,0),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.12,side:THREE.DoubleSide,toneMapped:false}));m.scale.set(h*.45,h,1);m.position.set(x,.45,z);m.castShadow=false;g.add(m);blob(g,r*2.6,r*1.6,x,z,.5);m.userData.h=h;figs.push(m);return m};
+ fig('ch_02_1',-2.6,3.8,7.6,OR,1.5);fig('ch_04_1',2.6,3.8,7.6,PK,1.5);
+ const back=[['ch_09_1',-6.2,-2,4.6,RE],['ch_08_1',-4,-3.2,3.8,BE],['ch_13_1',-1.4,-3.6,3.5,PU],['ch_11_1',1.4,-3.6,3.4,PU],['ch_07_1',4,-3.2,3.7,BE],['ch_15_1',6.2,-2,3.3,RE]];
+ for(const [im,x,z,h,col] of back)fig(im,x,z,h,col,.78);
+ const robot=fig('ch_10_1',-5.2,4.6,2.9,'#1e7a4a',.75);
+ const wp=new THREE.Vector3();
+ ANIM.push(t=>{figs.forEach((m,i)=>{m.getWorldPosition(wp);m.lookAt(cam.position.x,wp.y,cam.position.z);const h=m.userData.h,a=m.userData.a||.45;m.scale.set(h*a,h*(1+.012*Math.sin(t*1.6+i)),1)});robot.position.y=.55+.22*Math.abs(Math.sin(t*2.4))});
+ /* بالونات بألوان الهوية */
+ const bl=new THREE.Group();bl.position.set(5.6,0,4.6);g.add(bl);
+ for(let i=0;i<7;i++){const a=i/7*Math.PI*2,bb=ball(bl,.42,new THREE.MeshStandardMaterial({color:[PK,OR,RE,PU,BE][i%5],roughness:.25}),Math.cos(a)*.6,4.2+(i%3)*.35,Math.sin(a)*.6,14);bb.scale.y=1.15;
+  bl.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,1.2,0),new THREE.Vector3(Math.cos(a)*.6,3.8+(i%3)*.35,Math.sin(a)*.6)]),new THREE.LineBasicMaterial({color:'#888'})))}
+ cyl(bl,.05,.05,1.2,M('#888'),0,0,0,6);ANIM.push(t=>{bl.rotation.z=.04*Math.sin(t*1.3);bl.rotation.x=.03*Math.sin(t*1.1)});
+ /* أعمدة إنارة الشارع */
+ for(const [x,z] of [[-7.2,4.8],[7.2,4.8]]){cyl(g,.08,.1,4.6,METAL('#9aa0a4'),x,0,z,10);const h2=box(g,.9,.12,.25,METAL('#9aa0a4'),x+(x<0?.4:-.4),4.5,z);h2.castShadow=false;glow(g,x+(x<0?.8:-.8),4.4,z,1.6,'#fff1c4',.4)}
+ const P0=g.parent.position;for(const sx of [-1,1])PALMS.push([P0.x+sx*13.2,P0.z-4,.55,rnd()*6,1.58]);
+};
 /* ================= الأحياء ================= */
 const DISTRICTS=[];
 const tile=tex(256,256,(x,w,h)=>{x.fillStyle='#efe7d7';x.fillRect(0,0,w,h);speck(x,w,h,1500,['#e2d7c2','#f8f2e6'],.5);x.strokeStyle='#d6c8ae';x.lineWidth=2;for(let i=0;i<=4;i++){x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,h);x.stroke();x.beginPath();x.moveTo(0,i*64);x.lineTo(w,i*64);x.stroke()}});
@@ -585,7 +634,7 @@ LIST.forEach((x,i)=>{const sx=sOf(i),z=zOf(i);const g=new THREE.Group();g.positi
  const R=16,cols=x.colors.length?x.colors:[x.bg];
  const hs=new THREE.Shape();for(let k=0;k<6;k++){const a=k/6*Math.PI*2+Math.PI/6;hs[k?'lineTo':'moveTo'](Math.cos(a)*R,Math.sin(a)*R)}hs.closePath();
  const hg=new THREE.ExtrudeGeometry(hs,{depth:1.3,bevelEnabled:true,bevelThickness:.25,bevelSize:.35,bevelSegments:3});hg.rotateX(-Math.PI/2);
- const top=patTex(x.pats[0],1/9);
+ const top=patTex(x.floor||x.pats[0],1/9);
  const base=put(g,hg,[M('#ffffff',{map:top,roughness:.85}),M(x.bg,{roughness:.5,metalness:.1})],0,0,0);
  const rim=put(g,new THREE.TorusGeometry(R+.38,.14,6,6),METAL('#d1aa58',.3),0,1.42,0);rim.rotation.x=Math.PI/2;rim.rotation.z=Math.PI/6;
  const ps=new THREE.Shape();for(let k=0;k<6;k++){const a=k/6*Math.PI*2+Math.PI/6;ps[k?'lineTo':'moveTo'](Math.cos(a)*R*.76,Math.sin(a)*R*.76)}ps.closePath();
@@ -596,8 +645,8 @@ LIST.forEach((x,i)=>{const sx=sOf(i),z=zOf(i);const g=new THREE.Group();g.positi
  const build=()=>{const p0=PALMS.length,a0=ANIM.length;
   (BUILD[kindOf(x)]||BUILD.default)(L,cols);
   if(EXTRA[kindOf(x)])EXTRA[kindOf(x)](L,cols);
-  if(!['amanah','marafed','playstation','ps','bun','bn','chef','lammah','winter'].includes(kindOf(x)))L.rotation.y=sx>0?-.35:.35;
-  if(['chef','lammah','bun','bn','winter'].includes(kindOf(x))){L.rotation.y=Math.atan2(-sx*(DX+4),32)*.75;L.scale.setScalar(.95)}
+  if(!['amanah','marafed','playstation','ps','bun','bn','chef','lammah','winter','salim'].includes(kindOf(x)))L.rotation.y=sx>0?-.35:.35;
+  if(['chef','lammah','bun','bn','winter','salim'].includes(kindOf(x))){L.rotation.y=Math.atan2(-sx*(DX+4),32)*.75;L.scale.setScalar(.95)}
   L.traverse(o=>o.userData.d=i);if(PALMS.length>p0){const ms=buildPalms(PALMS.slice(p0));DISTRICTS[i].palms=ms;ms.forEach(m=>{m.computeBoundingSphere&&m.computeBoundingSphere();m.frustumCulled=true})}
   const fns=ANIM.splice(a0);if(fns.length)ANIM.push((t,dt)=>{if(g.visible)for(const f of fns)f(t,dt)});FORCE_N=true};
  /* لوحة شعار منخفضة عند زاوية المنصة */
