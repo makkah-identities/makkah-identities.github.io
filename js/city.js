@@ -16,14 +16,14 @@ const LIST=ORDER.slice();
 const kindOf=x=>x.scene||((x.url.match(/guides\/([^/]+)\//)||[])[1])||'default';
 
 /* ================= المحرك ================= */
-let MOB=matchMedia('(max-width:760px)').matches;
+const QS0=new URLSearchParams(location.search);let MOB=matchMedia('(max-width:760px)').matches;
 const LITE=MOB||matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||8)<=4;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!LITE,alpha:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,LITE?1.25:1.75));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=QS0.get("tm")==="aces"?THREE.ACESFilmicToneMapping:THREE.AgXToneMapping;renderer.toneMappingExposure=1.16;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 const scene=new THREE.Scene();window.__gl3d=!!renderer.getContext();
 const pmrem=new THREE.PMREMGenerator(renderer);
 /* بيئة إضاءة واقعية: سماء متدرجة دافئة مع قرص شمس، بدل غرفة الاستوديو الرمادية */
@@ -38,7 +38,7 @@ const FOGC=new THREE.Color('#ecdcc0');scene.fog=new THREE.Fog(FOGC,120,520);
 const cam=new THREE.PerspectiveCamera(MOB?54:40,1,.5,4000);
 const hemi=new THREE.HemisphereLight('#dfe8f5','#a88a64',.5);scene.add(hemi);
 const sun=new THREE.DirectionalLight('#ffe1b0',3.0);sun.castShadow=true;
-sun.shadow.mapSize.set(LITE?1024:2048,LITE?1024:2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:400});sun.shadow.bias=-.00025;sun.shadow.normalBias=.06;
+sun.shadow.mapSize.set(LITE?1024:2048,LITE?1024:2048);Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:400});sun.shadow.bias=-.00025;sun.shadow.normalBias=.06;sun.shadow.radius=LITE?2:3.5;sun.shadow.blurSamples=LITE?8:16;
 scene.add(sun,sun.target);
 const fill=new THREE.DirectionalLight('#c9d6ff',.22);fill.position.set(80,45,40);scene.add(fill);
 /* معالجة لاحقة للحاسب فقط: إطباق محيطي (GTAO) يثبّت الأجسام في أماكنها + توهّج خفيف للأنوار. الجوال يبقى على الرسم المباشر */
@@ -63,7 +63,10 @@ const RMAP=(()=>{const n=LITE?128:256,c=document.createElement('canvas');c.width
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const h=((i*374761393+j*668265263)^(i*j*2246822519))>>>0;const v=200+((h>>>8)%56)-((i+j)%7===0?18:0);const k=(j*n+i)*4;d.data[k]=d.data[k+1]=d.data[k+2]=v;d.data[k+3]=255}
  x.putImageData(d,0,0);x.globalAlpha=.25;for(let k=0;k<40;k++){x.fillStyle=k%2?'#ffffff':'#b0b0b0';x.beginPath();x.arc(Math.random()*n,Math.random()*n,6+Math.random()*24,0,7);x.fill()}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t})();
-const M=(c,o={})=>{const k=c+JSON.stringify(o,(k,v)=>v&&v.isTexture?v.uuid:v);if(!MATS.has(k))MATS.set(k,new THREE.MeshStandardMaterial({color:c,roughness:.8,metalness:0,envMapIntensity:.45,...(o.emissive||o.flat?{}:{roughnessMap:RMAP}),...o}));return MATS.get(k)};
+/* إطباق تلامس مزيّف: تعتيم خفيف لأسفل الأجسام فوق المنصات، يمنع مظهر «الألعاب الملصوقة» */
+const GROUND=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying float vWY;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWY=(modelMatrix*vec4(transformed,1.)).y;');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vWY;').replace('#include <aomap_fragment>','#include <aomap_fragment>\nif(vWY>1.5){float g0=mix(.72,1.,smoothstep(1.56,2.5,vWY));reflectedLight.indirectDiffuse*=g0;reflectedLight.directDiffuse*=mix(.88,1.,smoothstep(1.56,2.1,vWY));}')};
+const M=(c,o={})=>{const k=c+JSON.stringify(o,(k,v)=>v&&v.isTexture?v.uuid:v);if(!MATS.has(k)){const m=new THREE.MeshStandardMaterial({color:c,roughness:.8,metalness:0,envMapIntensity:.45,...(o.emissive||o.flat?{}:{roughnessMap:RMAP}),...o});if(!o.emissive){m.onBeforeCompile=GROUND;m.customProgramCacheKey=()=>'gnd'}MATS.set(k,m)}return MATS.get(k)};
 const E=(c,i=1.6)=>M(c,{emissive:c,emissiveIntensity:i,roughness:.4,toneMapped:false});
 const GLASS=(c='#1d2a2c')=>M(c,{roughness:.08,metalness:.6,envMapIntensity:1.3});
 const METAL=(c='#c9cdd0',r=.3)=>M(c,{roughness:r,metalness:.9,envMapIntensity:1.1});
@@ -116,16 +119,17 @@ function heightAt(x,z){const ax=Math.abs(x),mX=ss(85,300,ax+28*vn(z/60,3.1)),mZ=
   col.set([c.r,c.g,c.b],i*3)}
  g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
  const grain=tex(256,256,(g2,w,h)=>{g2.fillStyle='#ffffff';g2.fillRect(0,0,w,h);speck(g2,w,h,5000,['#b9a27c','#fff6e0','#a38a66'],.35,1)},[160,160]);
- const t=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,map:grain,roughness:1,envMapIntensity:.3}));t.receiveShadow=true;scene.add(t)}
+ const rip=tex(256,256,(x,w,h)=>{x.fillStyle='#808080';x.fillRect(0,0,w,h);for(let y=0;y<h;y+=1){const v=128+60*Math.sin(y*.42+6*Math.sin(y*.031))*Math.sin(y*.11+1.3);x.fillStyle=`rgb(${v|0},${v|0},${v|0})`;x.fillRect(0,y,w,1)}speck(x,w,h,6000,['#ffffff','#000000'],.25,1)},[70,70]);
+ const t=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,map:grain,bumpMap:rip,bumpScale:LITE?.4:.7,roughness:1,envMapIntensity:.3}));t.receiveShadow=true;scene.add(t)}
 
 /* ================= الطريق ================= */
 {const L=ZSTART-ZEND-20,zc=(ZSTART+ZEND-20)/2;
- const asph=tex(256,1024,(g,w,h)=>{g.fillStyle='#55524f';g.fillRect(0,0,w,h);speck(g,w,h,9000,['#3f3c3a','#6c6864','#2f2d2b'],.5,1.4);
-  for(const tx of [.2,.36,.64,.8]){g.fillStyle='rgba(20,18,16,.10)';g.fillRect(w*tx-9,0,18,h)}
- g.strokeStyle='rgba(25,22,20,.35)';g.lineWidth=1.2;for(let k=0;k<26;k++){let cx=Math.random()*w,cy=Math.random()*h;g.beginPath();g.moveTo(cx,cy);for(let q=0;q<5;q++){cx+=(Math.random()-.5)*28;cy+=8+Math.random()*16;g.lineTo(cx,cy)}g.stroke()}
- for(const [x0,dx] of [[0,1],[w,-1]]){const gg=g.createLinearGradient(x0,0,x0+dx*22,0);gg.addColorStop(0,'rgba(200,170,120,.45)');gg.addColorStop(1,'rgba(200,170,120,0)');g.fillStyle=gg;g.fillRect(dx>0?0:w-22,0,22,h)}
- g.fillStyle='#efe7d6';g.fillRect(10,0,6,h);g.fillRect(w-16,0,6,h);g.fillStyle='#e2c372';for(let y=0;y<h;y+=128)g.fillRect(w/2-3,y,6,64)},[1,L/26]);
- const road=put(scene,new THREE.PlaneGeometry(13,L),M('#ffffff',{map:asph,roughness:.92}),0,.06,zc);road.rotation.x=-Math.PI/2;road.castShadow=false;
+ /* أسفلت جديد نظيف: حبيبات ركام دقيقة، خطوط طلاء حادة، بلا تشققات */
+ const AW=LITE?256:512,AH=AW*4;
+ const asph=tex(AW,AH,(g,w,h)=>{g.fillStyle='#403e3c';g.fillRect(0,0,w,h);const k=w/256;speck(g,w,h,26000*k*k,['#2c2b2a','#5a5754','#6e6a66','#353331','#4a4745'],.55,1.1*k);
+  g.fillStyle='#f2efe8';g.fillRect(10*k,0,6*k,h);g.fillRect(w-16*k,0,6*k,h);g.fillStyle='#e8c46a';for(let y=0;y<h;y+=128*k)g.fillRect(w/2-3*k,y,6*k,64*k)},[1,L/26]);
+ const asphB=tex(AW,AW,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);speck(g,w,h,22000*(w/256)**2,['#ffffff','#000000','#bdbdbd','#3a3a3a'],.6,1.2*(w/256))},[3,L/6]);
+ const road=put(scene,new THREE.PlaneGeometry(13,L),M('#ffffff',{map:asph,roughness:.88,bumpMap:asphB,bumpScale:.6}),0,.06,zc);road.rotation.x=-Math.PI/2;road.castShadow=false;
  const pave=tex(128,128,(g,w,h)=>{g.fillStyle='#e8dcc6';g.fillRect(0,0,w,h);g.strokeStyle='#cbbb9f';g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32,h);g.stroke();g.beginPath();g.moveTo(0,i*32);g.lineTo(w,i*32);g.stroke()}speck(g,w,h,600,['#d4c5aa','#f3ead8'],.4)},[1.5,L/3.4]);
  for(const s of [-1,1]){rbox(scene,.7,.32,L,M('#f1ebdf',{roughness:.6}),s*6.85,-.05,zc,0,.12).castShadow=false;
   const sw=put(scene,new THREE.PlaneGeometry(5,L),M('#ffffff',{map:pave,roughness:.95}),s*9.7,.08,zc);sw.rotation.x=-Math.PI/2;sw.castShadow=false}}
@@ -688,7 +692,7 @@ LIST.forEach((x,i)=>{const sx=sOf(i),z=zOf(i);const g=new THREE.Group();g.positi
  const rim=put(g,new THREE.TorusGeometry(R+.38,.14,6,6),METAL('#d1aa58',.3),0,1.42,0);rim.rotation.x=Math.PI/2;rim.rotation.z=Math.PI/6;
  const ps=new THREE.Shape();for(let k=0;k<6;k++){const a=k/6*Math.PI*2+Math.PI/6;ps[k?'lineTo':'moveTo'](Math.cos(a)*R*.76,Math.sin(a)*R*.76)}ps.closePath();
  const pg=new THREE.ShapeGeometry(ps);pg.rotateX(-Math.PI/2);const tt=tile.clone();tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.repeat.set(1/8,1/8);tt.needsUpdate=true;
- const plaza=put(g,pg,M('#ffffff',{map:tt,roughness:.9}),0,1.56,0);plaza.castShadow=false;
+ const plaza=put(g,pg,M('#ffffff',{map:tt,bumpMap:tt,bumpScale:.8,roughness:.9}),0,1.56,0);plaza.castShadow=false;
  const L=new THREE.Group();L.position.y=1.58;g.add(L);
  /* المبنى يُبنى عند اقتراب الكاميرا (تحميل أسرع مهما زادت الهويات) */
  const build=()=>{const p0=PALMS.length,a0=ANIM.length;
@@ -800,6 +804,6 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)
 }
 const DAY={fog:new THREE.Color('#ecdcc0'),sun:new THREE.Color('#ffe1b0')},DUSK={fog:new THREE.Color('#b98a86'),sun:new THREE.Color('#ff9f6a')};const dusk=$('#dusk');let lastN=-1;
 DUSK.fog.set('#6b5566');const HD=[new THREE.Color('#dfe8f5'),new THREE.Color('#41507f'),new THREE.Color('#a88a64'),new THREE.Color('#2a1d1a')];
-function applyNight(n){NIGHT_N=n;if(!FORCE_N&&Math.abs(n-lastN)<.002)return;FORCE_N=false;lastN=n;renderer.toneMappingExposure=1.08-.18*n;hemi.intensity=.5-.22*n;hemi.color.copy(HD[0]).lerp(HD[1],n);hemi.groundColor.copy(HD[2]).lerp(HD[3],n);sun.intensity=3-2.1*n;sun.color.copy(DAY.sun).lerp(DUSK.sun,n);scene.fog.color.copy(DAY.fog).lerp(DUSK.fog,n);MATS.forEach(m=>{if(m.userData.e0===undefined)m.userData.e0=m.envMapIntensity;m.envMapIntensity=m.userData.e0*(1-.55*n)});if(dusk)dusk.style.opacity=n}
+function applyNight(n){NIGHT_N=n;if(!FORCE_N&&Math.abs(n-lastN)<.002)return;FORCE_N=false;lastN=n;renderer.toneMappingExposure=1.16-.2*n;hemi.intensity=.5-.22*n;hemi.color.copy(HD[0]).lerp(HD[1],n);hemi.groundColor.copy(HD[2]).lerp(HD[3],n);sun.intensity=3-2.1*n;sun.color.copy(DAY.sun).lerp(DUSK.sun,n);scene.fog.color.copy(DAY.fog).lerp(DUSK.fog,n);MATS.forEach(m=>{if(m.userData.e0===undefined)m.userData.e0=m.envMapIntensity;m.envMapIntensity=m.userData.e0*(1-.55*n)});if(dusk)dusk.style.opacity=n}
 m3.classList.add('ready');
 requestAnimationFrame(frame);
